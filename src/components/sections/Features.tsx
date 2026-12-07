@@ -54,7 +54,7 @@ export function Features() {
               key={f.title}
               data-reveal
               style={delay((i % 3) * 90)}
-              className="spot group flex flex-col rounded-3xl border border-line bg-card p-3 shadow-[var(--shadow)] transition duration-300 hover:-translate-y-1 hover:border-accent/30"
+              className="spot group flex min-w-0 flex-col rounded-3xl border border-line bg-card p-3 shadow-[var(--shadow)] transition duration-300 hover:-translate-y-1 hover:border-accent/30"
             >
               <div aria-hidden="true" className="relative h-44 overflow-hidden rounded-2xl border border-line bg-bg">
                 {f.visual}

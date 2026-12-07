@@ -113,7 +113,7 @@ export function Pricing() {
         <div className="mt-5 grid gap-5 md:grid-cols-2 lg:gap-6">
           <article
             data-reveal
-            className="spot rounded-[1.75rem] border border-line bg-card p-7 shadow-[var(--shadow)] sm:p-8"
+            className="spot min-w-0 rounded-[1.75rem] border border-line bg-card p-6 shadow-[var(--shadow)] sm:p-8"
           >
             <div className="flex items-start justify-between gap-4">
               <h3 className="flex items-center gap-2 text-lg font-semibold">
@@ -138,7 +138,7 @@ export function Pricing() {
           <article
             data-reveal
             style={delay(110)}
-            className="spot rounded-[1.75rem] border border-line bg-card p-7 shadow-[var(--shadow)] sm:p-8"
+            className="spot min-w-0 rounded-[1.75rem] border border-line bg-card p-6 shadow-[var(--shadow)] sm:p-8"
           >
             <h3 className="flex items-center gap-2 text-lg font-semibold">
               <Plus className="size-5 text-accent-text" aria-hidden="true" />

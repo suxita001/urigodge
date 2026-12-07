@@ -129,17 +129,57 @@ export const site = {
   pricing: { plans, custom, care, extras },
 
   /**
-   * ნამუშევრები. როცა რეალური პროექტი გექნება:
+   * ნამუშევრები. ახლა აქ 4 დემო საიტია (/demo/...). როცა რეალური პროექტი გექნება:
    * - title: პროექტის სახელი, category: ბიზნესის ტიპი
-   * - href: საიტის ბმული (არასავალდებულო)
-   * - image: სქრინშოტი public/works/ საქაღალდიდან, მაგ: '/works/salon.webp' (არასავალდებულო)
-   * - demo: false, რომ "დემო პროექტი"-ს ნიშანი მოიხსნას
+   * - href: საიტის ბმული — სხვა საიტი ახალ ჩანართში გაიხსნება
+   * - image: კომპიუტერის სქრინშოტი public/works/ საქაღალდიდან, მაგ: '/works/salon.webp'.
+   *   მაღალი (გვერდის რამდენიმე ეკრანი) სქრინშოტი ბარათზე მაუსის მიტანისას ნელა ჩამოსქროლავს.
+   * - imageSmall: იგივე, უფრო პატარა ზომით, ტელეფონებისთვის (არასავალდებულო)
+   * - phone: ტელეფონის სქრინშოტი (არასავალდებულო) — ბარათზე ტელეფონის სახით გამოჩნდება
+   * - demo: false, რომ "დემო"-ს ნიშანი მოიხსნას
+   * სქრინშოტის გარეშე ბარათზე დახატული მაკეტი ჩანს (theme-ის ფერებით).
    */
   projects: [
-    { title: 'დემო პროექტი', category: 'სილამაზის სალონი', theme: 'rose', demo: true, href: '', image: '' },
-    { title: 'დემო პროექტი', category: 'კაფე', theme: 'coffee', demo: true, href: '', image: '' },
-    { title: 'დემო პროექტი', category: 'სტომატოლოგია', theme: 'teal', demo: true, href: '', image: '' },
-    { title: 'დემო პროექტი', category: 'ტურიზმი', theme: 'forest', demo: true, href: '', image: '' },
+    {
+      title: 'ლუნა',
+      category: 'სილამაზის სალონი',
+      theme: 'rose',
+      demo: true,
+      href: '/demo/salon',
+      image: '/works/salon-desktop-1100.webp',
+      imageSmall: '/works/salon-desktop-640.webp',
+      phone: '/works/salon-phone.webp',
+    },
+    {
+      title: 'ბუნი',
+      category: 'კაფე',
+      theme: 'coffee',
+      demo: true,
+      href: '/demo/cafe',
+      image: '/works/cafe-desktop-1100.webp',
+      imageSmall: '/works/cafe-desktop-640.webp',
+      phone: '/works/cafe-phone.webp',
+    },
+    {
+      title: 'სმაილ კლინიკა',
+      category: 'სტომატოლოგია',
+      theme: 'teal',
+      demo: true,
+      href: '/demo/dental',
+      image: '/works/dental-desktop-1100.webp',
+      imageSmall: '/works/dental-desktop-640.webp',
+      phone: '/works/dental-phone.webp',
+    },
+    {
+      title: 'ქარავანი',
+      category: 'ტურიზმი',
+      theme: 'forest',
+      demo: true,
+      href: '/demo/tour',
+      image: '/works/tour-desktop-1100.webp',
+      imageSmall: '/works/tour-desktop-640.webp',
+      phone: '/works/tour-phone.webp',
+    },
   ],
 
   faq: [
@@ -167,7 +207,17 @@ export const site = {
   ],
 } as const
 
-export type Project = (typeof site.projects)[number]
+/** One card in "ნამუშევრები". Written out so a project can leave the optional fields out. */
+export type Project = {
+  title: string
+  category: string
+  theme: string
+  demo: boolean
+  href: string
+  image: string
+  imageSmall?: string
+  phone?: string
+}
 export type Plan = (typeof plans)[number]
 
 /** WhatsApp-ის ბმული მზა ტექსტით. extra ემატება ტექსტის ბოლოს (მაგ. პაკეტის სახელი); text ცვლის მთელ ტექსტს. */

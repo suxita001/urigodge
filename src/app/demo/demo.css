@@ -1,0 +1,451 @@
+/* Styles only the demo pages load. Every demo has its own colors, so the main site's dark mode never leaks in. */
+
+html:has(.demo-salon) {
+  background: #fbf6f1;
+  color-scheme: light;
+}
+html:has(.demo-cafe) {
+  background: #f5ece0;
+  color-scheme: light;
+}
+html:has(.demo-dental) {
+  background: #ffffff;
+  color-scheme: light;
+}
+html:has(.demo-tour) {
+  background: #0a0d0b;
+  color-scheme: dark;
+}
+body:has(.demo-root) {
+  background: transparent;
+}
+/* Tilted or sliding blocks must never make a phone scroll sideways. clip, not hidden, so sticky headers keep working. */
+.demo-root {
+  overflow-x: clip;
+}
+
+.demo-root :focus-visible {
+  outline: 2px solid var(--ring, currentColor);
+  outline-offset: 3px;
+}
+.demo-root ::selection {
+  background: var(--ring);
+  color: #fff;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- "This is a demo" note ---------- */
+
+.demo-dialog {
+  border: 0;
+  max-height: calc(100dvh - 2rem);
+  opacity: 0;
+  transform: translateY(14px) scale(0.98);
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+.demo-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .demo-dialog[open] {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+.demo-dialog::backdrop {
+  background: rgb(8 8 8 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background 0.3s ease,
+    backdrop-filter 0.3s ease,
+    overlay 0.4s allow-discrete,
+    display 0.4s allow-discrete;
+}
+.demo-dialog[open]::backdrop {
+  background: rgb(8 8 8 / 0.5);
+  backdrop-filter: blur(3px);
+}
+@starting-style {
+  .demo-dialog[open]::backdrop {
+    background: rgb(8 8 8 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* ---------- Phone menu ---------- */
+
+.demo-menu {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s;
+}
+.demo-menu[data-open] {
+  opacity: 1;
+  visibility: visible;
+}
+.demo-menu .demo-menu-link {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.demo-menu[data-open] .demo-menu-link {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(90ms + var(--i, 0) * 55ms);
+}
+
+/* ---------- Shared motion ---------- */
+
+@keyframes demo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: demo-marquee var(--speed, 40s) linear infinite;
+}
+
+@keyframes demo-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin-slow {
+  animation: demo-spin 28s linear infinite;
+}
+
+@keyframes demo-float {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+.float {
+  animation: demo-float 5s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+}
+
+.tab-panel:not([hidden]) {
+  animation: demo-tab-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes demo-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Every demo's own reveal style starts from a different place; all of them end here.
+   Stronger than the per-demo starting rules below, which would otherwise win over globals.css. */
+.js .demo-root [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Photos zoom gently into place when their block scrolls in */
+.js .demo-root [data-reveal] .zoom-in {
+  transform: scale(1.1);
+  transition: transform 1.8s cubic-bezier(0.2, 0.65, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .demo-root [data-reveal].is-in .zoom-in {
+  transform: none;
+}
+
+/* ---------- Shared by several demos ---------- */
+
+/* Page-load fade for hero text; each demo sets its own pace with --fade. */
+.fade-up {
+  animation: fade-up var(--fade, 1.2s) ease both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* <details> accordion that opens smoothly */
+details.demo-acc summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.demo-acc summary::-webkit-details-marker {
+  display: none;
+}
+details.demo-acc .acc-icon {
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+details.demo-acc[open] .acc-icon {
+  transform: rotate(45deg);
+}
+details.demo-acc::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+    content-visibility 0.5s allow-discrete;
+}
+details.demo-acc[open]::details-content {
+  block-size: auto;
+  block-size: calc-size(auto, size);
+}
+
+/* ---------- Salon "Luna": soft and slow, text comes into focus ---------- */
+
+.demo-salon {
+  --ring: #b4925a;
+}
+.js .demo-salon [data-reveal] {
+  transform: translateY(16px);
+  filter: blur(5px);
+  transition:
+    opacity 1.1s cubic-bezier(0.2, 0.65, 0.2, 1),
+    transform 1.1s cubic-bezier(0.2, 0.65, 0.2, 1),
+    filter 1.1s cubic-bezier(0.2, 0.65, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .demo-salon [data-reveal].is-in {
+  filter: none;
+}
+.salon-hero-in {
+  animation: salon-in 1.4s cubic-bezier(0.2, 0.65, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes salon-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.salon-arch-in {
+  animation: salon-arch 1.6s cubic-bezier(0.2, 0.65, 0.2, 1) both;
+}
+@keyframes salon-arch {
+  from {
+    clip-path: inset(12% 6% 0 6% round 999px 999px 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 999px 999px 0 0);
+  }
+}
+.salon-header {
+  transition:
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+html[data-scrolled] .salon-header {
+  background-color: rgb(251 246 241 / 0.94);
+  box-shadow: 0 1px 0 rgb(58 44 40 / 0.08);
+}
+
+/* ---------- Cafe "Buni": playful, a little tilt and bounce ---------- */
+
+.demo-cafe {
+  --ring: #c8773a;
+}
+.js .demo-cafe [data-reveal] {
+  transform: translateY(26px) rotate(-1.2deg);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.34, 1.45, 0.64, 1);
+  transition-delay: var(--d, 0ms);
+}
+.doodle path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: demo-draw 1.1s 0.6s cubic-bezier(0.6, 0, 0.3, 1) forwards;
+}
+.js .demo-cafe [data-reveal] .doodle path {
+  animation-play-state: paused;
+}
+.js .demo-cafe [data-reveal].is-in .doodle path {
+  animation-play-state: running;
+}
+@keyframes demo-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.steam path {
+  animation: cafe-steam 2.8s ease-in-out infinite;
+  animation-delay: var(--d, 0ms);
+  opacity: 0;
+}
+@keyframes cafe-steam {
+  0% {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+.polaroid {
+  transform: rotate(var(--r, 0deg));
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1),
+    box-shadow 0.5s ease;
+}
+@media (hover: hover) {
+  .polaroid:hover {
+    transform: rotate(0deg) translateY(-6px) scale(1.02);
+  }
+}
+.cafe-header {
+  transition:
+    background-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+html[data-scrolled] .cafe-header {
+  background-color: rgb(42 28 21 / 0.96);
+  box-shadow: 0 8px 30px -12px rgb(0 0 0 / 0.5);
+}
+
+/* ---------- Dental "Smile clinic": clean, quick and precise ---------- */
+
+.demo-dental {
+  --ring: #0f766e;
+  --fade: 0.8s;
+}
+.js .demo-dental [data-reveal] {
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.dental-header {
+  transition: box-shadow 0.3s ease;
+}
+html[data-scrolled] .dental-header {
+  box-shadow: 0 6px 24px -12px rgb(12 39 51 / 0.25);
+}
+.slot input:checked + span {
+  background: #0f766e;
+  border-color: #0f766e;
+  color: #fff;
+}
+.slot input:focus-visible + span {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* ---------- Tour "Karavani": cinematic ---------- */
+
+.demo-tour {
+  --ring: #e8b04b;
+}
+.js .demo-tour [data-reveal] {
+  transform: translateY(36px);
+  transition:
+    opacity 1s ease,
+    transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .demo-tour [data-reveal].clip {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.7, 0, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.js .demo-tour [data-reveal].clip.is-in {
+  clip-path: inset(0 0 0 0);
+}
+@keyframes tour-kenburns {
+  from {
+    transform: scale(1.14);
+  }
+}
+.kenburns {
+  animation: tour-kenburns 16s cubic-bezier(0.2, 0.6, 0.2, 1) both;
+}
+.line-up {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line-up > span {
+  display: block;
+  animation: tour-line 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes tour-line {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes tour-scroll {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+.tour-scroll-line {
+  animation: tour-scroll 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@supports (animation-timeline: view()) {
+  .parallax {
+    animation: tour-parallax linear both;
+    animation-timeline: view();
+  }
+  @keyframes tour-parallax {
+    from {
+      transform: translateY(-7%) scale(1.15);
+    }
+    to {
+      transform: translateY(7%) scale(1.15);
+    }
+  }
+}
+.tour-header {
+  transition:
+    background-color 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+html[data-scrolled] .tour-header {
+  background-color: rgb(10 13 11 / 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .demo-root [data-reveal],
+  .js .demo-root [data-reveal] .zoom-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    clip-path: none;
+  }
+  .marquee,
+  .spin-slow,
+  .float,
+  .kenburns,
+  .parallax,
+  .fade-up,
+  .line-up > span {
+    animation: none;
+  }
+}

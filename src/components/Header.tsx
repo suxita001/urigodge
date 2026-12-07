@@ -38,7 +38,7 @@ export function Header() {
             data-theme-toggle
             aria-label="ღია / მუქი რეჟიმი"
             title="ღია / მუქი რეჟიმი"
-            className="grid size-10 place-items-center rounded-full border border-line text-fg transition hover:bg-card hover:shadow-[var(--shadow)]"
+            className="grid size-11 place-items-center rounded-full border border-line text-fg transition hover:bg-card hover:shadow-[var(--shadow)]"
           >
             <Moon className="size-[18px] dark:hidden" aria-hidden="true" />
             <Sun className="hidden size-[18px] dark:block" aria-hidden="true" />
