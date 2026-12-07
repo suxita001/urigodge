@@ -1,5 +1,6 @@
 import { ArrowDown, Check, MapPin, MessageCircle, Smartphone, Zap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
+import { startingPrice } from '@/config/site'
 import { BrowserFrame, Laptop, MiniPhoneSite, MiniSite, Phone } from '../mockups'
 import { demos } from '../demos'
 import { buttonStyles, Container, delay, WhatsAppButton } from '../ui'
@@ -49,11 +50,11 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="anim-rise mx-auto mt-7 max-w-xl text-lg font-medium text-fg sm:text-xl" style={delay(120)}>
-          გადაიხდი მხოლოდ მაშინ, თუ მოგეწონება
+        <p className="anim-rise mx-auto mt-7 max-w-2xl text-lg font-medium text-balance text-fg sm:text-xl" style={delay(120)}>
+          თანამედროვე საიტები პატარა ბიზნესებისთვის <span className="whitespace-nowrap">{startingPrice}₾-დან.</span>
         </p>
         <p className="anim-rise mx-auto mt-3 max-w-xl text-base text-pretty text-muted sm:text-lg" style={delay(180)}>
-          თანამედროვე, სწრაფი და ტელეფონზე მორგებული საიტი სალონისთვის, კაფესთვის, კლინიკისთვის თუ ნებისმიერი პატარა ბიზნესისთვის.
+          ჯერ ნახე უფასო დემო — გადაიხდი მხოლოდ თუ მოგეწონება.
         </p>
 
         <div className="anim-rise mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={delay(260)}>
