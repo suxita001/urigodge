@@ -22,18 +22,18 @@ export function Audience() {
           lead="თუ კლიენტები შენს ბიზნესს ინტერნეტში ეძებენ, საიტი უნდა გქონდეს. განსაკუთრებით კარგად ერგება:"
         />
 
-        <ul className="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <ul className="mt-12 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
           {audiences.map(({ icon: Icon, title, text }, i) => (
             <li
               key={title}
               data-reveal
               style={delay((i % 4) * 70)}
-              className="spot group rounded-3xl border border-line bg-card p-4 shadow-[var(--shadow)] transition duration-300 hover:-translate-y-1 hover:border-accent/30 sm:p-6"
+              className="spot group rounded-3xl border border-line bg-card p-4 shadow-[var(--shadow)] transition duration-300 hover:-translate-y-1 hover:border-accent/30 min-[360px]:p-3.5 sm:p-6"
             >
               <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-text transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-[15px] leading-snug font-semibold sm:text-lg">{title}</h3>
+              <h3 className="mt-5 text-[14.5px] leading-snug font-semibold sm:text-lg">{title}</h3>
               <p className="mt-1.5 text-[13px] leading-relaxed text-muted sm:text-sm">{text}</p>
             </li>
           ))}

@@ -28,7 +28,7 @@ export function SectionHeading({
         <span className="h-px w-6 bg-current" aria-hidden="true" />
         {eyebrow}
       </p>
-      <h2 className="mt-4 text-[1.9rem] leading-[1.15] font-bold tracking-[-0.015em] text-balance sm:text-5xl sm:leading-[1.1]">
+      <h2 className="mt-4 text-[clamp(1.6rem,8.4vw,1.9rem)] leading-[1.15] font-bold tracking-[-0.015em] text-balance sm:text-5xl sm:leading-[1.1]">
         {title}
       </h2>
       {lead ? <p className="mt-4 text-base text-pretty text-muted sm:text-lg">{lead}</p> : null}

@@ -26,8 +26,8 @@ export function Hero() {
           საიტები პატარა ბიზნესებისთვის<span className="hidden sm:inline"> · საქართველო</span>
         </p>
 
-        <h1 className="anim-rise mx-auto mt-7 max-w-4xl text-[2.55rem] leading-[1.08] font-bold tracking-[-0.025em] text-balance sm:text-6xl lg:text-[5.25rem] lg:leading-[1.04]">
-          საიტი შენი ბიზნესისთვის{' '}—{' '}
+        <h1 className="anim-rise mx-auto mt-7 max-w-4xl text-[clamp(2rem,10.4vw,2.55rem)] leading-[1.08] font-bold tracking-[-0.025em] text-balance sm:text-6xl lg:text-[5.25rem] lg:leading-[1.04]">
+          საიტი შენი ბიზნესისთვის<span className="hidden sm:inline">{' '}—</span>{' '}
           <span className="relative inline-block whitespace-nowrap text-accent-text">
             48 საათში
             <svg
@@ -49,14 +49,14 @@ export function Hero() {
           </span>
         </h1>
 
-        <p className="anim-fade mx-auto mt-7 max-w-xl text-lg font-medium text-fg sm:text-xl" style={delay(120)}>
+        <p className="anim-rise mx-auto mt-7 max-w-xl text-lg font-medium text-fg sm:text-xl" style={delay(120)}>
           გადაიხდი მხოლოდ მაშინ, თუ მოგეწონება
         </p>
-        <p className="anim-fade mx-auto mt-3 max-w-xl text-base text-pretty text-muted sm:text-lg" style={delay(180)}>
+        <p className="anim-rise mx-auto mt-3 max-w-xl text-base text-pretty text-muted sm:text-lg" style={delay(180)}>
           თანამედროვე, სწრაფი და ტელეფონზე მორგებული საიტი სალონისთვის, კაფესთვის, კლინიკისთვის თუ ნებისმიერი პატარა ბიზნესისთვის.
         </p>
 
-        <div className="anim-fade mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={delay(260)}>
+        <div className="anim-rise mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center" style={delay(260)}>
           <WhatsAppButton className="h-14 px-7 text-base" />
           <a href="#works" className={`${buttonStyles.secondary} group h-14 px-7 text-base`}>
             ნახე ნამუშევრები
@@ -64,7 +64,7 @@ export function Hero() {
           </a>
         </div>
 
-        <ul className="anim-fade mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted" style={delay(340)}>
+        <ul className="anim-rise mt-7 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted" style={delay(340)}>
           {promises.map((p) => (
             <li key={p} className="flex items-center gap-1.5">
               <Check className="size-4 text-accent-text" aria-hidden="true" />
