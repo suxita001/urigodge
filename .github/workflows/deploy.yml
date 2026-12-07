@@ -21,19 +21,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - run: npm ci
+      # Next.js static export into out/; GITHUB_PAGES makes it work under /urigodge/.
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-      # GitHub Pages is a static host with no server-side rewrites: without this, refreshing
-      # or deep-linking to any client-side route (e.g. /restaurants) would 404. Serving a copy
-      # of index.html as 404.html lets the SPA's router take over and render the right page.
-      - run: cp dist/index.html dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: out
 
   deploy:
     needs: build

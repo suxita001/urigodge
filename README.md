@@ -1,6 +1,50 @@
-# urigod.ge
+# ლენდინგი: საიტები პატარა ბიზნესებისთვის
 
-The site is being rebuilt from scratch. For now it is a blank white page.
+Next.js (App Router) + Tailwind CSS. სტატიკური export, Vercel-ზე გაშვებისთვის მზად.
 
-The previous site (React, Firebase, Vercel functions) is kept unchanged in [`old-site/`](old-site/).
-The exact last version of it is also tagged in git as `old-site-2026-12-07`.
+## რა სად არის
+
+| ფაილი | რას შეიცავს |
+| --- | --- |
+| `src/config/site.ts` | **ყველაფერი, რაც შეიძლება შეცვალო:** ბრენდის სახელი, WhatsApp, Instagram, ელ-ფოსტა, ქალაქი, ფასები, ნამუშევრები, ხშირი კითხვები, SEO ტექსტი |
+| `src/components/sections/` | საიტის სექციები (Hero, ვისთვის, რას იღებ, პროცესი, ნამუშევრები, ფასები, კითხვები, CTA) |
+| `src/components/mockups.tsx` | ტელეფონის და ლეპტოპის მოკაპები (HTML/CSS-ით, სურათების გარეშე) |
+| `src/app/globals.css` | ფერები (ღია და მუქი რეჟიმი), ანიმაციები |
+| `src/app/og.png/route.tsx` | გაზიარების სურათი (Facebook, WhatsApp), აეწყობა build-ის დროს |
+| `public/` | favicon და სხვა სტატიკური ფაილები (მაგ. ნამუშევრების სქრინშოტები `public/works/`-ში) |
+| `old-site/` | ძველი საიტის კოდი, უცვლელად |
+
+აქცენტის ფერი იცვლება `src/app/globals.css`-ში: `--accent` (ღილაკები) და `--accent-text` (ტექსტი ღია ფონზე).
+
+## ლოკალურად გაშვება
+
+საჭიროა [Node.js](https://nodejs.org) 20.9 ან უფრო ახალი.
+
+```powershell
+npm install
+npm run dev
+```
+
+გახსენი http://localhost:3000. ფაილის შენახვისას გვერდი თავისით განახლდება.
+
+საბოლოო (სტატიკური) ვერსიის შესამოწმებლად:
+
+```powershell
+npm run build
+npm run preview
+```
+
+`npm run build` ქმნის `out/` საქაღალდეს: ეს არის მთლიანი საიტი, მზა ატვირთვისთვის.
+
+## Vercel-ზე ატვირთვა
+
+**ეს რეპოზიტორი უკვე მიბმულია Vercel-ზე:** ყოველი `git push` `main` ბრანჩზე საიტს ავტომატურად აახლებს 1–2 წუთში.
+
+ახალ Vercel პროექტზე გასაშვებად:
+
+1. ატვირთე კოდი GitHub-ზე.
+2. შედი [vercel.com](https://vercel.com)-ზე → **Add New… → Project** → აირჩიე რეპოზიტორი.
+3. Framework Preset: **Next.js** (`vercel.json` ამას თავისით უთითებს). დანარჩენი პარამეტრები დატოვე ისე, როგორც არის → **Deploy**.
+4. დომეინის მისაბმელად: **Settings → Domains** → ჩაწერე შენი დომეინი და მიჰყევი DNS-ის ინსტრუქციას.
+
+დომეინის შეცვლისას განაახლე `url` ველიც `src/config/site.ts`-ში (Google-ისთვის და გაზიარების სურათისთვის).
