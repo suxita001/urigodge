@@ -3,10 +3,10 @@ import { site, whatsappLink } from '@/config/site'
 import { LogoMark, WhatsAppIcon } from './icons'
 
 export const nav = [
-  { href: '#for', label: 'ვისთვის' },
-  { href: '#features', label: 'რას იღებ' },
+  { href: '#services', label: 'სერვისები' },
+  { href: '#works', label: 'საიტები' },
+  { href: '#motion', label: 'მოუშენი' },
   { href: '#process', label: 'პროცესი' },
-  { href: '#works', label: 'ნამუშევრები' },
   { href: '#pricing', label: 'ფასები' },
   { href: '#faq', label: 'კითხვები' },
 ]
@@ -50,7 +50,7 @@ export function Header() {
             className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-sm font-semibold text-bg transition hover:-translate-y-0.5 hover:opacity-90"
           >
             <WhatsAppIcon className="size-4" />
-            მომწერე
+            მოგვწერე
           </a>
         </div>
       </div>

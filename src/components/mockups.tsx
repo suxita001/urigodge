@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { MapPin, Phone as PhoneIcon } from 'lucide-react'
+import { MapPin } from 'lucide-react'
 import { WhatsAppIcon } from './icons'
 import { demos, type DemoTheme } from './demos'
 
@@ -129,49 +129,6 @@ export function MiniSite({ theme }: { theme: DemoTheme }) {
           </div>
         ))}
       </div>
-    </div>
-  )
-}
-
-/** ტელეფონის დემო საიტი (hero-ში). */
-export function MiniPhoneSite({ theme }: { theme: DemoTheme }) {
-  const d = demos[theme]
-  return (
-    <div className="relative flex h-full flex-col text-[4.2cqw] leading-tight" style={{ background: d.bg, color: d.fg }}>
-      <div className="flex items-center justify-between px-[8cqw] pt-[4.6cqw] text-[3.6cqw] font-semibold">
-        <span>9:41</span>
-        <span className="block h-[2.6cqw] w-[5.4cqw] rounded-[0.9cqw] border-[0.5cqw] border-current" />
-      </div>
-      <div className="mt-[6cqw] flex items-center justify-between px-[6cqw]">
-        <div className="flex items-center gap-[2cqw] text-[5cqw] font-bold">
-          <span className="size-[5.6cqw] rounded-[1.6cqw]" style={{ background: d.accent }} />
-          {d.name}
-        </div>
-        <div className="space-y-[1.2cqw]">
-          <span className="block h-[0.8cqw] w-[5.5cqw] rounded-full bg-current" />
-          <span className="block h-[0.8cqw] w-[5.5cqw] rounded-full bg-current" />
-          <span className="block h-[0.8cqw] w-[3.6cqw] rounded-full bg-current" />
-        </div>
-      </div>
-      <Photo theme={theme} className="mx-[5cqw] mt-[5cqw] h-[54cqw] shrink-0 rounded-[5cqw]" />
-      <div className="px-[6cqw] pt-[5cqw]">
-        <div className="text-[3.5cqw] font-semibold" style={{ color: d.accent }}>
-          {d.kicker}
-        </div>
-        <div className="mt-[1.5cqw] text-[7.4cqw] font-bold leading-[1.1] tracking-[-0.02em]">{d.headline}</div>
-      </div>
-      <div className="mt-[5cqw] grid grid-cols-2 gap-[2.5cqw] px-[6cqw]">
-        <span className="flex items-center justify-center gap-[1.6cqw] rounded-full py-[3cqw] font-semibold text-white" style={{ background: d.accent }}>
-          <PhoneIcon className="size-[4cqw]" /> დარეკე
-        </span>
-        <span className="flex items-center justify-center gap-[1.6cqw] rounded-full border py-[3cqw] font-semibold" style={{ borderColor: `${d.fg}33` }}>
-          <MapPin className="size-[4cqw]" /> რუკა
-        </span>
-      </div>
-      <MiniMap className="mx-[5cqw] mb-[6cqw] mt-[5cqw] min-h-0 flex-1 rounded-[5cqw]" />
-      <span className="absolute bottom-[9cqw] right-[8cqw] grid size-[12cqw] place-items-center rounded-full bg-[#25d366] text-white shadow-lg">
-        <WhatsAppIcon className="size-[6.4cqw]" />
-      </span>
     </div>
   )
 }

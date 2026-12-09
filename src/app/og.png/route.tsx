@@ -48,11 +48,11 @@ export async function GET() {
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', fontSize: 78, fontWeight: 700, lineHeight: 1.12, letterSpacing: -1.5 }}>
-            <span>საიტი შენი ბიზნესისთვის —&nbsp;</span>
-            <span style={{ color: '#ff6a33' }}>48 საათში</span>
+          <div style={{ display: 'flex', flexDirection: 'column', fontSize: 76, fontWeight: 700, lineHeight: 1.12, letterSpacing: -1.5 }}>
+            <span>საიტი, ვიდეო, დიზაინი.</span>
+            <span style={{ color: '#ff6a33' }}>ურიგოდ.</span>
           </div>
-          <div style={{ marginTop: 26, fontSize: 34, fontWeight: 500, color: 'rgba(243,242,238,0.78)' }}>გადაიხდი მხოლოდ მაშინ, თუ მოგეწონება</div>
+          <div style={{ marginTop: 26, fontSize: 34, fontWeight: 500, color: 'rgba(243,242,238,0.78)' }}>{site.promise}</div>
         </div>
 
         <div style={{ display: 'flex', fontSize: 24, fontWeight: 500, color: 'rgba(243,242,238,0.6)' }}>{site.tagline}</div>

@@ -3,13 +3,13 @@ import { whatsappLink } from '@/config/site'
 import { Container, delay, SectionHeading } from '../ui'
 
 const audiences = [
-  { icon: Sparkles, title: 'სილამაზის სალონები', text: 'სერვისები, ფასები და ჯავშანი WhatsApp-ით.' },
+  { icon: Sparkles, title: 'სილამაზის სალონები', text: 'ჯავშანი საიტზე, ახალი სერვისები Reels-ში.' },
   { icon: Scissors, title: 'ბარბერები', text: 'ნამუშევრების გალერეა და სწრაფი ჩაწერა.' },
-  { icon: Coffee, title: 'კაფეები', text: 'მენიუ, ფოტოები და მისამართი რუკაზე.' },
+  { icon: Coffee, title: 'კაფეები', text: 'მენიუ საიტზე, ახალი კერძები პოსტებში.' },
   { icon: Smile, title: 'სტომატოლოგია', text: 'მომსახურება, ექიმები და ვიზიტზე ჩაწერა.' },
-  { icon: Dumbbell, title: 'ფიტნესი', text: 'განრიგი, ტრენერები და აბონემენტები.' },
+  { icon: Dumbbell, title: 'ფიტნესი', text: 'განრიგი საიტზე, ვარჯიშები ვიდეოში.' },
   { icon: Wrench, title: 'ხელოსნები', text: 'სერვისები, ფოტოები და ერთი შეხებით დარეკვა.' },
-  { icon: Mountain, title: 'ტურიზმი', text: 'ტურები, გალერეა და მოთხოვნის ფორმა.' },
+  { icon: Mountain, title: 'ტურიზმი', text: 'ტურები საიტზე, მთები Reels-ში.' },
 ]
 
 export function Audience() {
@@ -18,8 +18,8 @@ export function Audience() {
       <Container>
         <SectionHeading
           eyebrow="ვისთვის"
-          title="შექმნილია პატარა ბიზნესებისთვის"
-          lead="თუ კლიენტები შენს ბიზნესს ინტერნეტში ეძებენ, საიტი უნდა გქონდეს. განსაკუთრებით კარგად ერგება:"
+          title="პატარა ბიზნესებისთვის"
+          lead="კლიენტები შენს ბიზნესს Google-ში და Instagram-ზე ეძებენ. ჩვენ ორივეგან გამოგაჩენთ. განსაკუთრებით კარგად ერგება:"
         />
 
         <ul className="mt-12 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
@@ -47,7 +47,7 @@ export function Audience() {
             >
               <span className="text-[15px] leading-snug font-semibold sm:text-lg">შენი ბიზნესი სიაში არ არის?</span>
               <span className="mt-6 flex items-center justify-between gap-2 text-[13px] opacity-80 sm:text-sm">
-                მომწერე, ერთად მოვიფიქრებთ
+                მოგვწერე, ერთად მოვიფიქრებთ
                 <ArrowUpRight
                   className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   aria-hidden="true"

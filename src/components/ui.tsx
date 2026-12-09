@@ -45,7 +45,7 @@ export const buttonStyles = {
 }
 
 export function WhatsAppButton({
-  children = 'მომწერე WhatsApp-ზე',
+  children = 'მოგვწერე WhatsApp-ზე',
   extra,
   className = '',
 }: {

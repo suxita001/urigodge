@@ -26,7 +26,8 @@ export function Footer() {
             <LogoMark className="size-9" />
             {site.name}
           </a>
-          <p className="mt-4 max-w-xs text-sm text-muted">{site.tagline}.</p>
+          <p className="mt-4 max-w-xs text-sm text-muted">{site.slogan}</p>
+          <p className="mt-2 max-w-xs text-sm text-muted">{site.tagline}.</p>
         </div>
 
         <div>
@@ -83,8 +84,8 @@ export function WhatsAppFloat() {
       href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="მომწერე WhatsApp-ზე"
-      title="მომწერე WhatsApp-ზე"
+      aria-label="მოგვწერე WhatsApp-ზე"
+      title="მოგვწერე WhatsApp-ზე"
       className="pulse-ring fixed right-4 bottom-4 z-50 isolate grid size-14 place-items-center rounded-full bg-wa text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.75)] transition duration-300 hover:scale-110 sm:right-6 sm:bottom-6 sm:size-16"
     >
       <WhatsAppIcon className="size-7 sm:size-8" />

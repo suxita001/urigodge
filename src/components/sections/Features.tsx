@@ -14,7 +14,7 @@ export function Features() {
     },
     {
       title: 'ტელეფონზე მორგება',
-      text: 'შენი კლიენტები საიტს ძირითადად ტელეფონიდან ნახავენ, ამიტომ ჯერ ტელეფონისთვის ვაწყობ.',
+      text: 'შენი კლიენტები საიტს ძირითადად ტელეფონიდან ნახავენ, ამიტომ ჯერ ტელეფონისთვის ვაწყობთ.',
       visual: <MobileVisual />,
     },
     {
@@ -43,7 +43,7 @@ export function Features() {
     <section id="features" className="border-y border-line bg-bg-2 py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="რას იღებ"
+          eyebrow="საიტში რა შედის"
           title="ყველაფერი, რაც კარგ საიტს სჭირდება"
           lead="არა უბრალოდ ლამაზი გვერდი, არამედ ინსტრუმენტი, რომელიც კლიენტს შენთან დაკავშირებას უადვილებს."
         />

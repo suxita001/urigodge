@@ -9,9 +9,9 @@ export function Works() {
     <section id="works" className="border-y border-line bg-bg-2 py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="ნამუშევრები"
+          eyebrow="საიტების ნიმუშები"
           title="ასე შეიძლება გამოიყურებოდეს შენი საიტი"
-          lead="ქვემოთ 4 დემო საიტია — გახსენი და ტელეფონზეც ნახე. შენსას შენი ბიზნესის ფერებით, ფოტოებით და ტექსტით ავაწყობ."
+          lead="ქვემოთ 4 დემო საიტია — გახსენი და ტელეფონზეც ნახე. შენსას შენი ბიზნესის ფერებით, ფოტოებით და ტექსტით ავაწყობთ."
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:gap-6">

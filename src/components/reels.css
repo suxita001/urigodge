@@ -1,0 +1,548 @@
+/*
+ * Motion samples ("reels") and post samples. Pure CSS, no video files.
+ *
+ * Every reel is a 9-second loop of three 3-second scenes. A scene with --k: n is on screen from n*3s to (n+1)*3s.
+ * Animated children (.a + a keyframe class) share the scene's clock and start --s seconds into their scene.
+ * Keyframe percentages are of the whole 9 s loop: one scene is 33.33 %, 1 % is 90 ms.
+ * A wipe panel (period 3 s) covers every cut, so scene changes look like real video transitions.
+ * Sizes use cqw (1 % of the reel's width), so a reel looks the same at 100 px and at 300 px.
+ */
+
+.reel {
+  --T: 9s;
+  --S: 3s;
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 6cqw;
+  line-height: 1.12;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reel.reel-fill {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.reel .sc {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: reel-scene var(--T) linear infinite both;
+  animation-delay: calc(var(--k, 0) * var(--S) - var(--T));
+}
+
+.reel .a {
+  animation-duration: var(--T);
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation-delay: calc(var(--k, 0) * var(--S) - var(--T) + var(--s, 0s));
+}
+
+.reel svg .a {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.r-up {
+  animation-name: r-up;
+}
+.r-fade {
+  animation-name: r-fade;
+}
+.r-pop {
+  animation-name: r-pop;
+}
+.r-left {
+  animation-name: r-left;
+}
+.r-drop {
+  animation-name: r-drop;
+}
+.r-line {
+  animation-name: r-line;
+  transform-origin: left;
+}
+.r-zoom {
+  animation-name: r-zoom;
+  animation-timing-function: ease-out !important;
+}
+.r-draw {
+  animation-name: r-draw;
+  stroke-dasharray: 1;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1) !important;
+}
+.r-press {
+  animation-name: r-press;
+}
+.r-tap {
+  animation-name: r-tap;
+}
+
+@keyframes reel-scene {
+  0%,
+  33.33% {
+    opacity: 1;
+  }
+  33.34%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes r-up {
+  0% {
+    transform: translateY(105%);
+  }
+  6%,
+  34% {
+    transform: none;
+  }
+  35%,
+  100% {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes r-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(25%);
+  }
+  6%,
+  34% {
+    opacity: 1;
+    transform: none;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes r-pop {
+  0% {
+    transform: scale(0);
+  }
+  4% {
+    transform: scale(1.12);
+  }
+  6.5%,
+  34% {
+    transform: scale(1);
+  }
+  35%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes r-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+  6%,
+  34% {
+    opacity: 1;
+    transform: none;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes r-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-160%) rotate(-14deg);
+  }
+  2% {
+    opacity: 1;
+  }
+  4.5% {
+    transform: translateY(9%) rotate(3deg);
+  }
+  6.5% {
+    transform: translateY(-5%) rotate(-1deg);
+  }
+  8%,
+  34% {
+    opacity: 1;
+    transform: none;
+  }
+  35%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes r-line {
+  0% {
+    transform: scaleX(0);
+  }
+  7%,
+  34% {
+    transform: scaleX(1);
+  }
+  35%,
+  100% {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes r-zoom {
+  0% {
+    transform: scale(1.28);
+  }
+  34% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1.28);
+  }
+}
+
+@keyframes r-draw {
+  0% {
+    stroke-dashoffset: 1;
+  }
+  13%,
+  34% {
+    stroke-dashoffset: 0;
+  }
+  35%,
+  100% {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes r-press {
+  0% {
+    transform: scale(1);
+  }
+  1.5% {
+    transform: scale(0.92);
+  }
+  3.5%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes r-tap {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  1% {
+    opacity: 0.85;
+  }
+  6%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.8);
+  }
+}
+
+/* Loops that do not follow the scene clock (a spinning sticker, a breathing button). */
+.r-spin {
+  animation: r-spin 8s linear infinite;
+}
+
+.r-breathe {
+  animation: r-breathe 1.4s ease-in-out infinite;
+}
+
+@keyframes r-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes r-breathe {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Scene transitions: a panel that covers each cut and uncovers the next scene. */
+.reel .wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  animation: var(--S) cubic-bezier(0.75, 0, 0.25, 1) infinite both;
+}
+
+.wipe-x {
+  animation-name: wipe-x !important;
+}
+.wipe-y {
+  animation-name: wipe-y !important;
+}
+.wipe-fade {
+  animation-name: wipe-fade !important;
+}
+.reel .wipe-circle {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  width: 250%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation-name: wipe-circle !important;
+}
+
+@keyframes wipe-x {
+  0% {
+    transform: translateX(0);
+  }
+  9% {
+    transform: translateX(102%);
+  }
+  9.01%,
+  91% {
+    transform: translateX(-102%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes wipe-y {
+  0% {
+    transform: translateY(0);
+  }
+  9% {
+    transform: translateY(-102%);
+  }
+  9.01%,
+  91% {
+    transform: translateY(102%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes wipe-fade {
+  0% {
+    opacity: 1;
+  }
+  10%,
+  89% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes wipe-circle {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  10%,
+  90% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Stories-style header: three progress bars and the brand. */
+.reel .story-top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 6;
+  padding: 3cqw 3.5cqw 9cqw;
+  background: linear-gradient(rgb(0 0 0 / 0.32), transparent);
+  color: #fff;
+  pointer-events: none;
+}
+
+.reel .prog {
+  display: flex;
+  gap: 1.2cqw;
+}
+
+.reel .prog > span {
+  flex: 1;
+  height: 0.9cqw;
+  min-height: 1.5px;
+  overflow: hidden;
+  border-radius: 1cqw;
+  background: rgb(255 255 255 / 0.38);
+}
+
+.reel .prog i {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: left;
+  animation: var(--T) linear infinite both;
+}
+
+.reel .prog > span:nth-child(1) i {
+  animation-name: prog-0;
+}
+.reel .prog > span:nth-child(2) i {
+  animation-name: prog-1;
+}
+.reel .prog > span:nth-child(3) i {
+  animation-name: prog-2;
+}
+
+@keyframes prog-0 {
+  0% {
+    transform: scaleX(0);
+  }
+  33.33%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes prog-1 {
+  0%,
+  33.33% {
+    transform: scaleX(0);
+  }
+  66.66%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes prog-2 {
+  0%,
+  66.66% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+/*
+ * A reel's scenes are not built (display: none) until the reel comes near the screen (the page script adds .is-near):
+ * otherwise the phone has to lay out every reel on the page while it is still loading.
+ */
+.js .reel:not(.is-near) > * {
+  display: none;
+}
+
+/* Reels play only while on screen (the page script adds .is-playing), and the pause button stops them. */
+.js .reel:not(.is-playing) *,
+.is-paused .reel * {
+  animation-play-state: paused !important;
+}
+
+[data-reel-toggle] .i-play,
+.is-paused [data-reel-toggle] .i-pause {
+  display: none;
+}
+
+.is-paused [data-reel-toggle] .i-play {
+  display: block;
+}
+
+/* Post samples: 4:5, sized by their own width like the reels. */
+.post {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 5cqw;
+  line-height: 1.12;
+}
+
+/* Services card: a tiny video editor with a moving playhead. */
+.tl-playhead {
+  animation: tl-playhead 4s linear infinite;
+}
+
+.tl-bounce {
+  animation: tl-bounce 4s cubic-bezier(0.3, 0.7, 0.3, 1) infinite;
+}
+
+.tl-slide {
+  animation: tl-slide 4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* The playhead is a full-width layer with the line on its left edge, so it moves with a transform. */
+@keyframes tl-playhead {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes tl-bounce {
+  0%,
+  10% {
+    transform: translateY(-160%) scale(0.6);
+  }
+  25% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+  32%,
+  80% {
+    transform: none;
+  }
+  92%,
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes tl-slide {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateX(-40%);
+  }
+  42%,
+  85% {
+    opacity: 1;
+    transform: none;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel,
+  .reel *,
+  .tl-playhead,
+  .tl-bounce,
+  .tl-slide {
+    animation: none !important;
+  }
+
+  /* Show the first scene as a still picture. */
+  .reel .sc:not([data-k='0']),
+  .reel .wipe {
+    display: none;
+  }
+
+  .reel .prog > span:not(:first-child) i {
+    transform: scaleX(0);
+  }
+
+  [data-reel-box]:has(.reel) [data-reel-toggle] {
+    display: none;
+  }
+}

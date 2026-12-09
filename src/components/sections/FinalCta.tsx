@@ -19,12 +19,12 @@ export function FinalCta() {
 
           <h2 className="mx-auto max-w-3xl text-[2rem] leading-[1.12] font-bold tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl">
             მზად ხარ?
-            <span className="mt-2 block text-white/75">მომწერე და 48 საათში ნახავ შენს საიტს</span>
+            <span className="mt-2 block text-white/75">მოგვწერე და 48 საათში ნახავ უფასო დემოს</span>
           </h2>
           <div className="mt-10 flex justify-center">
             <WhatsAppButton className="h-14 px-8 text-base" />
           </div>
-          <p className="mt-5 text-sm text-white/70">გადაიხდი მხოლოდ მაშინ, თუ მოგეწონება</p>
+          <p className="mt-5 text-sm text-white/70">გადაიხდი მხოლოდ მაშინ, თუ მოგეწონა</p>
         </div>
       </Container>
     </section>
