@@ -1,5 +1,5 @@
 import { Phone } from 'lucide-react'
-import { asset } from '@/config/site'
+import { asset, site } from '@/config/site'
 import { WhatsAppIcon } from '../icons'
 
 /** Thin strip on top of every demo: says it is a demo and links back to the main site. */
@@ -52,88 +52,74 @@ export function CallBar({
   )
 }
 
-type MapColors = {
-  land: string
-  block: string
-  road: string
-  park: string
-  water: string
-  pin: string
-  pinText: string
-}
+/**
+ * Phone number shown on the demos. Every call button on a demo opens the "this is a demo" note anyway,
+ * so the visible number is our own (from src/config/site.ts) instead of a fake "5XX XX XX XX".
+ */
+export const DEMO_PHONE = site.contacts.whatsappLabel
 
-/** Drawn map of a neighbourhood with a pin. Light on the phone (no Google Maps embed), opens the real map on tap. */
-export function DemoMap({
-  colors,
+/**
+ * A real map (OpenStreetMap) of the given spot, as real sites have. The map itself does not take touches,
+ * so it never traps scrolling on a phone; tapping it opens Google Maps. The embed is cropped 72px top and bottom
+ * (its zoom buttons and its attribution bar, which wraps on narrow phones), so the pin stays centred; our own credit is shown instead.
+ * `mapClassName` can tint the map to the site's colours, e.g. "[filter:grayscale(.5)_sepia(.2)]"
+ * or, for dark sites, "[filter:invert(.92)_hue-rotate(180deg)_saturate(.6)_brightness(.9)]".
+ */
+export function RealMap({
+  lat,
+  lon,
   label,
   query,
+  zoom = 'street',
   className = '',
+  mapClassName = '',
+  buttonClassName = 'bg-white/95 text-[#111]',
 }: {
-  colors: MapColors
+  lat: number
+  lon: number
   label: string
-  /** What to search on Google Maps, e.g. "ვაკე, თბილისი". */
+  /** What to search on Google Maps, e.g. "ჭავჭავაძის გამზირი 37, თბილისი". */
   query: string
+  zoom?: 'street' | 'district'
   className?: string
+  mapClassName?: string
+  buttonClassName?: string
 }) {
-  const c = colors
-  const blocks = [
-    [18, 22, 70, 46],
-    [104, 18, 64, 52],
-    [184, 26, 88, 40],
-    [290, 14, 92, 56],
-    [22, 92, 58, 62],
-    [96, 96, 74, 54],
-    [252, 96, 54, 66],
-    [322, 90, 66, 44],
-    [16, 176, 66, 54],
-    [196, 186, 70, 44],
-    [282, 182, 104, 50],
-    [30, 250, 80, 40],
-    [128, 252, 92, 38],
-    [240, 250, 60, 40],
-    [318, 246, 70, 44],
-  ]
+  const dLon = zoom === 'street' ? 0.006 : 0.016
+  const dLat = dLon * 0.62
+  const bbox = [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map((n) => n.toFixed(5)).join(',')
+  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lon}`
   return (
-    <a
-      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`group relative block overflow-hidden ${className}`}
-      aria-label={`${label} — რუკაზე ნახვა`}
-    >
-      <svg viewBox="0 0 400 300" className="h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="400" height="300" fill={c.land} />
-        <path d="M-10 238 C 80 210, 120 286, 210 262 S 330 220, 410 246 L 410 310 L -10 310 Z" fill={c.water} />
-        <path d="M120 160 h70 a10 10 0 0 1 10 10 v40 a10 10 0 0 1 -10 10 h-70 a10 10 0 0 1 -10 -10 v-40 a10 10 0 0 1 10 -10z" fill={c.park} />
-        {blocks.map(([x, y, w, h], i) => (
-          <rect key={i} x={x} y={y} width={w} height={h} rx="5" fill={c.block} />
-        ))}
-        <g stroke={c.road} strokeLinecap="round" fill="none">
-          <path d="M-10 80 L 410 72" strokeWidth="11" />
-          <path d="M236 -10 C 228 90, 246 180, 226 310" strokeWidth="11" />
-          <path d="M-10 166 L 410 172" strokeWidth="6" />
-          <path d="M90 -10 L 86 310" strokeWidth="6" />
-          <path d="M310 -10 L 316 240" strokeWidth="6" />
-          <path d="M-10 240 L 410 236" strokeWidth="4" />
-        </g>
-      </svg>
-      <div className="absolute top-1/2 left-[57%] -translate-x-1/2 -translate-y-full">
-        <div className="relative flex flex-col items-center">
-          <span
-            className="rounded-full px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap shadow-lg"
-            style={{ background: c.pin, color: c.pinText }}
-          >
-            {label}
-          </span>
-          <span className="-mt-1 size-3 rotate-45" style={{ background: c.pin }} aria-hidden="true" />
-          <span className="relative mt-1 size-3 rounded-full" style={{ background: c.pin }} aria-hidden="true">
-            <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ background: c.pin }} />
-          </span>
-        </div>
-      </div>
-      <span className="absolute right-3 bottom-3 rounded-full bg-white/90 px-3.5 py-2 text-[13px] font-semibold text-[#111] shadow-md transition group-hover:bg-white">
-        რუკაზე ნახვა ↗
+    <div className={`relative overflow-hidden ${className}`}>
+      {/* Faint street grid while the map loads (the embed can take several seconds on a phone); the map covers it. */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 opacity-[0.09] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:36px_36px] [background-position:center]"
+      />
+      <iframe
+        src={src}
+        title={`${label} — რუკა`}
+        loading="lazy"
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-[-72px] h-[calc(100%+144px)] w-full border-0 ${mapClassName}`}
+      />
+      <a
+        href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${label} — რუკაზე ნახვა`}
+        className="group absolute inset-0"
+      >
+        <span
+          className={`absolute bottom-3 left-3 rounded-full px-3.5 py-2 text-[13px] font-semibold shadow-md transition group-hover:brightness-95 ${buttonClassName}`}
+        >
+          რუკაზე ნახვა ↗
+        </span>
+      </a>
+      <span className="pointer-events-none absolute right-1.5 bottom-1 text-[10px] text-black/55 [text-shadow:0_0_3px_#fff]">
+        © OpenStreetMap
       </span>
-    </a>
+    </div>
   )
 }

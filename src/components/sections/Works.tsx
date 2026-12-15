@@ -9,9 +9,9 @@ export function Works() {
     <section id="works" className="border-y border-line bg-bg-2 py-24 sm:py-32">
       <Container>
         <SectionHeading
-          eyebrow="საიტების ნიმუშები"
+          eyebrow="ნამუშევრები"
           title="ასე შეიძლება გამოიყურებოდეს შენი საიტი"
-          lead="ქვემოთ 4 დემო საიტია — გახსენი და ტელეფონზეც ნახე. შენსას შენი ბიზნესის ფერებით, ფოტოებით და ტექსტით ავაწყობთ."
+          lead="4 დემო საიტი სხვადასხვა ბიზნესისთვის — გახსენი და ტელეფონზეც ნახე. შენსას შენი ფოტოებით, ფასებით და ტექსტით ავაწყობთ."
         />
 
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:gap-6">
@@ -58,9 +58,10 @@ function ProjectCard({ project }: { project: Project }) {
               </div>
               <div className="aspect-[16/10] overflow-hidden bg-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
+                {/* data-src: filled in after the page has loaded (script in layout.tsx), so these never compete with the hero. */}
                 <img
-                  src={asset(p.image)}
-                  srcSet={p.imageSmall ? `${asset(p.imageSmall)} 640w, ${asset(p.image)} 1100w` : undefined}
+                  data-src={asset(p.image)}
+                  data-srcset={p.imageSmall ? `${asset(p.imageSmall)} 640w, ${asset(p.image)} 1100w` : undefined}
                   sizes="(min-width: 1024px) 560px, (min-width: 640px) 46vw, 92vw"
                   alt={alt}
                   loading="lazy"
@@ -85,7 +86,7 @@ function ProjectCard({ project }: { project: Project }) {
           <div className="absolute right-3 bottom-0 w-[23%] max-w-[8.5rem] rounded-[1.15rem] bg-[#0b0b0c] p-[3px] shadow-[0_18px_40px_-14px_rgb(0_0_0/0.55)] ring-1 ring-white/10 transition-transform duration-500 ease-out group-hover:-translate-y-1.5 sm:right-4">
             <div className="relative aspect-[390/844] overflow-hidden rounded-[0.95rem] bg-white">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={asset(p.phone)} alt="" loading="lazy" decoding="async" className="size-full object-cover object-top" />
+              <img data-src={asset(p.phone)} alt="" loading="lazy" decoding="async" className="size-full object-cover object-top" />
               <span className="absolute top-1 left-1/2 h-1.5 w-[34%] -translate-x-1/2 rounded-full bg-[#0b0b0c]" aria-hidden="true" />
             </div>
           </div>

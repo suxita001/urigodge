@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from 'next'
-import type { CSSProperties } from 'react'
+import type { ReactNode } from 'react'
 import { Cormorant_Garamond, Noto_Serif_Georgian } from 'next/font/google'
-import { Clock, MapPin, Phone } from 'lucide-react'
-import { WhatsAppIcon } from '@/components/icons'
+import { CalendarDays, Car, ChevronDown, CreditCard, MapPin, Phone, Star } from 'lucide-react'
+import { InstagramIcon, WhatsAppIcon } from '@/components/icons'
 import { delay } from '@/components/ui'
 import { DemoRuntime } from '@/components/demo/DemoRuntime'
-import { CallBar, DemoBar, DemoMap } from '@/components/demo/kit'
+import { CallBar, DEMO_PHONE, DemoBar, RealMap } from '@/components/demo/kit'
 import { MobileMenu } from '@/components/demo/MobileMenu'
+import { OpenNow } from '@/components/demo/OpenNow'
 import { Photo } from '@/components/demo/Photo'
 import type { PhotoKey } from '@/components/demo/photos'
+import './salon.css'
 
-const serif = Noto_Serif_Georgian({ subsets: ['georgian', 'latin'], variable: '--f-serif', display: 'swap' })
+const serif = Noto_Serif_Georgian({
+  subsets: ['georgian', 'latin'],
+  variable: '--f-serif',
+  display: 'swap',
+})
 const display = Cormorant_Garamond({
   subsets: ['latin'],
   weight: ['400', '500'],
@@ -20,9 +26,8 @@ const display = Cormorant_Garamond({
   preload: false,
 })
 
-const title = 'ლუნა — სილამაზის სტუდია ვაკეში | დემო საიტი'
-const description =
-  'თმა, ფრჩხილები, მაკიაჟი და კოსმეტოლოგია ერთ მყუდრო სივრცეში. სილამაზის სალონის დემო საიტი urigod-ისგან.'
+const title = 'Luna — სილამაზის სტუდია ვაკეში | დემო საიტი'
+const description = 'თმა, ფრჩხილები, მაკიაჟი და კოსმეტოლოგია ჭავჭავაძის გამზირზე. სილამაზის სალონის დემო საიტი urigod-ისგან.'
 
 export const metadata: Metadata = {
   title,
@@ -35,117 +40,288 @@ export const metadata: Metadata = {
     url: '/demo/salon',
     title,
     description,
-    images: [{ url: '/og/salon.jpg', width: 1200, height: 630, alt: 'ლუნა — სილამაზის სტუდია' }],
+    images: [
+      {
+        url: '/og/salon.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Luna — სილამაზის სტუდია',
+      },
+    ],
   },
-  twitter: { card: 'summary_large_image', title, description, images: ['/og/salon.jpg'] },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: ['/og/salon.jpg'],
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#fbf6f1' }
 
-const nav = [
-  { href: '#services', label: 'სერვისები' },
-  { href: '#gallery', label: 'გალერეა' },
-  { href: '#team', label: 'გუნდი' },
-  { href: '#contact', label: 'კონტაქტი' },
-]
+const ADDRESS = 'ჭავჭავაძის გამზირი 37'
+const INSTAGRAM = '@luna.vake'
 
-const services: { title: string; photo: PhotoKey; alt: string; items: [string, string][] }[] = [
-  {
-    title: 'თმა',
-    photo: 'salon/svc-hair',
-    alt: 'სტილისტი თმას ფენით და სავარცხლით აშრობს',
-    items: [
-      ['ქალის თმის შეჭრა', '45₾-დან'],
-      ['ბრაშინგი და ვარცხნილობა', '35₾-დან'],
-      ['თმის შეღებვა', '120₾-დან'],
-      ['ბალაიაჟი', '250₾-დან'],
-      ['კერატინით აღდგენა', '180₾-დან'],
-    ],
-  },
-  {
-    title: 'ფრჩხილები',
-    photo: 'salon/svc-nails',
-    alt: 'ოსტატი მანიკიურს აკეთებს',
-    items: [
-      ['კლასიკური მანიკური', '30₾'],
-      ['მანიკური გელ-ლაქით', '50₾'],
-      ['ფრჩხილის დაგრძელება', '90₾-დან'],
-      ['პედიკური გელ-ლაქით', '70₾'],
-    ],
-  },
-  {
-    title: 'მაკიაჟი და წარბები',
-    photo: 'salon/svc-makeup',
-    alt: 'ვიზაჟისტი თვალის მაკიაჟს აკეთებს',
-    items: [
-      ['დღის მაკიაჟი', '70₾'],
-      ['საღამოს მაკიაჟი', '100₾'],
-      ['საქორწილო მაკიაჟი', '200₾-დან'],
-      ['წარბების კორექცია და შეღებვა', '35₾'],
-    ],
-  },
-  {
-    title: 'კოსმეტოლოგია',
-    photo: 'salon/svc-skin',
-    alt: 'სახის მოვლის პროცედურა როლერით',
-    items: [
-      ['სახის ღრმა წმენდა', '90₾'],
-      ['ჰიდრაფეიშელი', '150₾'],
-      ['ქიმიური პილინგი', '80₾-დან'],
-      ['სახის მასაჟი', '60₾'],
-    ],
-  },
+/** Same hours everywhere on the page: the table, the hero line and the live "open now" status. */
+const openHours = [
+  { days: [1, 2, 3, 4, 5], open: '10:00', close: '20:00' },
+  { days: [6], open: '10:00', close: '18:00' },
+  { days: [0], open: '11:00', close: '16:00' },
 ]
-
-const gallery: { src: PhotoKey; alt: string }[] = [
-  { src: 'salon/g1', alt: 'სტილისტი კლიენტს თმას უვარცხნის' },
-  { src: 'salon/g2', alt: 'ნაზი ვარდისფერი მანიკური' },
-  { src: 'salon/g3', alt: 'გრძელი, ტალღოვანი ქერა თმა' },
-  { src: 'salon/g4', alt: 'პირსახოცი, კრემი და ვარდისფერი ტიტები' },
-  { src: 'salon/g5', alt: 'სტილისტი კლიენტს თმას აშრობს' },
-  { src: 'salon/g6', alt: 'ვიზაჟისტი სადღესასწაულო მაკიაჟს აკეთებს' },
-  { src: 'salon/g7', alt: 'ნატურალური ფერის მანიკური' },
-  { src: 'salon/g8', alt: 'სალონის ინტერიერი თაღოვანი სარკეებით' },
-]
-
-const team: { name: string; role: string; skills: string; photo: PhotoKey }[] = [
-  { name: 'ანა', role: 'თმის სტილისტი', skills: 'შეჭრა, შეღებვა, ბალაიაჟი', photo: 'salon/team1' },
-  { name: 'ნინო', role: 'მანიკიურის ოსტატი', skills: 'გელ-ლაქი, დაგრძელება, დიზაინი', photo: 'salon/team2' },
-  { name: 'თამარ', role: 'კოსმეტოლოგი და ვიზაჟისტი', skills: 'კანის მოვლა, მაკიაჟი', photo: 'salon/team3' },
-]
-
 const hours = [
   ['ორშაბათი – პარასკევი', '10:00 – 20:00'],
   ['შაბათი', '10:00 – 18:00'],
   ['კვირა', '11:00 – 16:00'],
 ]
+const hoursShort = 'ორშ–პარ 10–20 · შაბ 10–18 · კვ 11–16'
+
+const nav = [
+  { href: '#services', label: 'ფასები' },
+  { href: '#team', label: 'ოსტატები' },
+  { href: '#works', label: 'ნამუშევრები' },
+  { href: '#reviews', label: 'შეფასებები' },
+  { href: '#contact', label: 'მისამართი' },
+]
+
+type Service = {
+  id: string
+  title: string
+  masters: string
+  note: string
+  items: [string, string, string][]
+}
+
+const services: Service[] = [
+  {
+    id: 'hair',
+    title: 'თმა',
+    masters: 'ანა, მარიამი',
+    note: 'შეღებვის ფასში შედის საღებავი, დაბანა და ბრაშინგი.',
+    items: [
+      ['ქალის შეჭრა', '1 სთ', '45₾-დან'],
+      ['ბრაშინგი', '40 წთ', '35₾-დან'],
+      ['ვარცხნილობა', '1 სთ', '80₾-დან'],
+      ['ძირების შეღებვა', '1 სთ 30 წთ', '90₾-დან'],
+      ['სრული შეღებვა', '2 სთ', '120₾-დან'],
+      ['ბალაიაჟი', '4–5 სთ', '250₾-დან'],
+      ['კერატინით აღდგენა', '3 სთ', '180₾-დან'],
+    ],
+  },
+  {
+    id: 'nails',
+    title: 'ფრჩხილები',
+    masters: 'ნინო, სოფო',
+    note: 'ძველი გელ-ლაქის მოხსნა ფასში შედის.',
+    items: [
+      ['მანიკური', '45 წთ', '30₾'],
+      ['მანიკური გელ-ლაქით', '1 სთ 15 წთ', '50₾'],
+      ['გამაგრება და გელ-ლაქი', '1 სთ 45 წთ', '65₾'],
+      ['დაგრძელება', '2 სთ 30 წთ', '90₾-დან'],
+      ['პედიკური გელ-ლაქით', '1 სთ 30 წთ', '70₾'],
+      ['დიზაინი', 'ერთ ფრჩხილზე', '3₾-დან'],
+    ],
+  },
+  {
+    id: 'makeup',
+    title: 'მაკიაჟი და წარბები',
+    masters: 'თამარ',
+    note: 'საქორწილო მაკიაჟის სინჯს 2–3 კვირით ადრე ვაკეთებთ.',
+    items: [
+      ['დღის მაკიაჟი', '50 წთ', '70₾'],
+      ['საღამოს მაკიაჟი', '1 სთ 15 წთ', '100₾'],
+      ['საქორწილო მაკიაჟი', 'სინჯით, 2 ვიზიტი', '200₾-დან'],
+      ['წარბების კორექცია', '20 წთ', '20₾'],
+      ['კორექცია და შეღებვა', '40 წთ', '35₾'],
+      ['წამწამების ლამინირება', '1 სთ', '70₾'],
+    ],
+  },
+  {
+    id: 'skin',
+    title: 'კოსმეტოლოგია',
+    masters: 'თამარ',
+    note: 'მაისიდან სექტემბრამდე ქიმიურ პილინგს არ ვაკეთებთ — მზის გამო.',
+    items: [
+      ['კონსულტაცია', '15 წთ', 'უფასო'],
+      ['სახის ღრმა წმენდა', '1 სთ 30 წთ', '90₾'],
+      ['ჰიდრაფეიშელი', '1 სთ', '150₾'],
+      ['ქიმიური პილინგი', '45 წთ', '80₾-დან'],
+      ['სახის მასაჟი', '40 წთ', '60₾'],
+    ],
+  },
+]
+
+const team: {
+  name: string
+  first: string
+  role: string
+  years: string
+  text: string
+  photo: PhotoKey
+}[] = [
+  {
+    name: 'ანა გელაშვილი',
+    first: 'ანასთან',
+    role: 'თმის სტილისტი',
+    years: '12 წლის გამოცდილება',
+    text: 'შეღებვა, ბალაიაჟი, მოკლე შეჭრები. Luna თამართან ერთად 2016-ში გახსნა.',
+    photo: 'salon/team1',
+  },
+  {
+    name: 'ნინო ქავთარაძე',
+    first: 'ნინოსთან',
+    role: 'მანიკიურის ოსტატი',
+    years: '8 წლის გამოცდილება',
+    text: 'გელ-ლაქი და გამაგრება, ნატურალური ფერები, მინიმალისტური დიზაინი.',
+    photo: 'salon/team2',
+  },
+  {
+    name: 'თამარ ლომიძე',
+    first: 'თამართან',
+    role: 'კოსმეტოლოგი, ვიზაჟისტი',
+    years: '10 წლის გამოცდილება',
+    text: 'სახის წმენდა და პილინგები, საქორწილო და საღამოს მაკიაჟი.',
+    photo: 'salon/team3',
+  },
+]
+
+const works: { src: PhotoKey; alt: string; caption: string; pos?: string }[] = [
+  {
+    src: 'salon/g3',
+    alt: 'გრძელი, ტალღოვანი ქერა თმა ბალაიაჟით',
+    caption: 'ბალაიაჟი · ანა',
+  },
+  {
+    src: 'salon/g2',
+    alt: 'ნაზი ვარდისფერი მანიკური',
+    caption: 'გელ-ლაქი · ნინო',
+  },
+  {
+    src: 'salon/g6',
+    alt: 'ვიზაჟისტი პატარძალს მაკიაჟს უკეთებს',
+    caption: 'საქორწილო მაკიაჟი · თამარ',
+    pos: '60% 30%',
+  },
+  {
+    src: 'salon/curl',
+    alt: 'თმის დახვევა უთოთი',
+    caption: 'დახვევა · მარიამი',
+  },
+  {
+    src: 'salon/g7',
+    alt: 'ნატურალური ფერის მანიკური',
+    caption: 'გამაგრება, ნატურალური ფერი · სოფო',
+    pos: '38% 50%',
+  },
+  {
+    src: 'salon/g5',
+    alt: 'სტილისტი კლიენტს თმას აშრობს',
+    caption: 'შეჭრა და ბრაშინგი · ანა',
+    pos: '74% 50%',
+  },
+  {
+    src: 'salon/svc-skin',
+    alt: 'სახის მოვლის პროცედურა როლერით',
+    caption: 'სახის მოვლა · თამარ',
+  },
+  {
+    src: 'salon/g8',
+    alt: 'სალონის ინტერიერი თაღოვანი სარკეებით',
+    caption: 'სალონი, გახსნამდე ცოტა ხნით ადრე',
+  },
+]
+
+const reviews: {
+  name: string
+  when: string
+  stars: number
+  text: string
+  color: string
+}[] = [
+  {
+    name: 'მარიამ კ.',
+    when: '2 კვირის წინ',
+    stars: 5,
+    text: 'ანასთან ბალაიაჟი გავიკეთე. 4 საათზე მეტი ვისხედით, მაგრამ ზუსტად ის ფერი გამოვიდა, რაც ფოტოზე ვაჩვენე. ყავაც გემრიელი აქვთ :)',
+    color: '#c9a27e',
+  },
+  {
+    name: 'ეკა ბ.',
+    when: 'ერთი თვის წინ',
+    stars: 4,
+    text: 'ნინოსთან წელიწადზე მეტია დავდივარ, გელ-ლაქი სამ კვირას მიძლებს. ერთი მინუსი — შაბათზე კვირით ადრე უნდა ჩაეწერო, თორემ ადგილს ვეღარ იპოვი.',
+    color: '#9fae9a',
+  },
+  {
+    name: 'ნათია ჯ.',
+    when: '3 თვის წინ',
+    stars: 5,
+    text: 'საქორწილო მაკიაჟი თამარმა გამიკეთა. სინჯზე ყველაფერი დეტალურად გავიარეთ და დილიდან გვიან ღამემდე გაძლო. მადლობა გოგოებს!',
+    color: '#b88a92',
+  },
+]
+
+const goodToKnow = [
+  'მოდი 5 წუთით ადრე — ოსტატი დროზე დაიწყებს და შემდეგ კლიენტსაც არ დააცდის.',
+  'თუ ვერ მოდიხარ, გაგვაფრთხილე 3 საათით ადრე მაინც, ზარით ან WhatsApp-ით, და სხვა დღეზე გადავიტანთ.',
+  'სასურველი ფერის ან შეჭრის ფოტო ტელეფონით წამოიღე — ბევრად გაგვიადვილებს საქმეს.',
+  'საჩუქრის ვაუჩერი ადგილზე იყიდება, ნებისმიერ თანხაზე.',
+]
 
 const serifCls = 'font-[family-name:var(--f-serif)]'
 const displayCls = 'font-[family-name:var(--f-display)]'
+const wrap = 'mx-auto max-w-6xl px-5 lg:px-8'
 
-function Wordmark({ light = false }: { light?: boolean }) {
+function Wordmark() {
   return (
     <span className="flex flex-col leading-none">
-      <span className={`${displayCls} text-[1.9rem] font-medium italic ${light ? 'text-[#fbf6f1]' : 'text-[#3a2c28]'}`}>
-        Luna
-      </span>
-      <span className={`mt-0.5 text-[8.5px] font-medium tracking-[0.34em] ${light ? 'text-[#e9cfc5]' : 'text-[#7d5f30]'}`}>
-        BEAUTY STUDIO
-      </span>
+      <span className={`${displayCls} text-[1.85rem] font-medium text-[#3a2c28] italic`}>Luna</span>
+      <span className="mt-0.5 text-[10.5px] tracking-[0.06em] text-[#7d5f30]">სილამაზის სტუდია</span>
     </span>
   )
 }
 
-function Heading({ kicker, title, text, center = true }: { kicker: string; title: string; text?: string; center?: boolean }) {
+function Stars({ n, className = '' }: { n: number; className?: string }) {
   return (
-    <div data-reveal className={`max-w-2xl ${center ? 'mx-auto text-center' : ''}`}>
-      <p className={`flex items-center gap-3 text-[12px] font-medium tracking-[0.28em] text-[#7d5f30] ${center ? 'justify-center' : ''}`}>
-        <span className="h-px w-8 bg-[#b4925a]/60" aria-hidden="true" />
-        {kicker}
-        <span className="h-px w-8 bg-[#b4925a]/60" aria-hidden="true" />
-      </p>
-      <h2 className={`${serifCls} mt-5 text-[2.05rem] leading-[1.2] font-light text-balance sm:text-5xl sm:leading-[1.15]`}>{title}</h2>
-      {text ? <p className="mt-4 text-[15.5px] leading-relaxed text-pretty text-[#7b6a64] sm:text-[17px]">{text}</p> : null}
+    <span className={`inline-flex gap-[2px] text-[#c08a2e] ${className}`} role="img" aria-label={`${n} ვარსკვლავი 5-დან`}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <Star key={i} className={`size-3.5 ${i < n ? '' : 'opacity-25'}`} fill="currentColor" strokeWidth={0} aria-hidden="true" />
+      ))}
+    </span>
+  )
+}
+
+function SectionHead({ id, title, children }: { id?: string; title: string; children?: ReactNode }) {
+  return (
+    <div data-reveal className="max-w-2xl">
+      <h2 id={id} className={`${serifCls} text-[2rem] leading-[1.2] font-light text-balance sm:text-[2.6rem]`}>
+        {title}
+      </h2>
+      {children ? <div className="mt-4 text-[15.5px] leading-relaxed text-pretty text-[#6f5f59] sm:text-[16.5px]">{children}</div> : null}
+    </div>
+  )
+}
+
+function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: ReactNode }) {
+  return (
+    <div>
+      <label htmlFor={htmlFor} className="mb-1.5 block text-[13.5px] font-medium text-[#3a2c28]">
+        {label}
+        {hint ? <span className="font-normal text-[#74655f]"> · {hint}</span> : null}
+      </label>
+      {children}
+    </div>
+  )
+}
+
+function Select({ id, name, options }: { id: string; name: string; options: string[] }) {
+  return (
+    <div className="relative">
+      <select id={id} name={name} className="luna-field" defaultValue={options[0]}>
+        {options.map((o) => (
+          <option key={o}>{o}</option>
+        ))}
+      </select>
+      <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-[#7d5f30]" aria-hidden="true" />
     </div>
   )
 }
@@ -157,40 +333,52 @@ export default function SalonDemo() {
     >
       <DemoBar />
 
-      <header className="salon-header sticky top-0 z-40 bg-[#fbf6f1]/80">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 lg:h-20 lg:px-8">
-          <a href="#top">
+      <header className="salon-header sticky top-0 z-40 bg-[#fbf6f1]/85 backdrop-blur-sm">
+        <div className={`${wrap} flex h-16 items-center justify-between gap-6 lg:h-[4.5rem]`}>
+          <a href="#top" aria-label="Luna — მთავარი">
             <Wordmark />
           </a>
-          <nav className="hidden items-center gap-9 text-[14.5px] md:flex" aria-label="მთავარი მენიუ">
+          <nav className="hidden items-center gap-7 text-[14.5px] md:flex" aria-label="მთავარი მენიუ">
             {nav.map((l) => (
-              <a key={l.href} href={l.href} className="relative py-2 text-[#3a2c28]/80 transition hover:text-[#3a2c28] after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-[#b4925a] after:transition-transform after:duration-500 hover:after:scale-x-100">
+              <a key={l.href} href={l.href} className="py-2 text-[#3a2c28]/75 transition-colors hover:text-[#3a2c28]">
                 {l.label}
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-5">
+            <button
+              type="button"
+              data-demo-action="call"
+              className="hidden items-center gap-2 text-[14px] text-[#3a2c28]/80 transition-colors hover:text-[#3a2c28] lg:flex"
+            >
+              <Phone className="size-4 text-[#a07a42]" aria-hidden="true" />
+              {DEMO_PHONE}
+            </button>
             <a
               href="#booking"
-              className="hidden h-11 items-center rounded-full border border-[#3a2c28]/80 px-6 text-[14px] font-medium transition duration-300 hover:bg-[#3a2c28] hover:text-[#fbf6f1] md:inline-flex"
+              className="hidden h-10 items-center rounded-full bg-[#3a2c28] px-5 text-[14px] font-medium text-[#fbf6f1] transition-colors hover:bg-[#2c211e] md:inline-flex"
             >
-              დაჯავშნე
+              ჯავშანი
             </a>
             <MobileMenu
-              links={nav.concat({ href: '#booking', label: 'ჯავშანი' })}
+              links={nav}
               top={<Wordmark />}
               buttonClassName="text-[#3a2c28] border border-[#3a2c28]/15"
-              panelClassName="bg-[#fbf6f1] text-[#3a2c28]"
-              linkClassName={`${serifCls} block border-b border-[#b4925a]/25 py-4 text-center text-[1.9rem] font-light`}
+              panelClassName={`${serif.variable} ${display.variable} bg-[#fbf6f1] font-sans text-[#3a2c28]`}
+              linkClassName={`${serifCls} block border-b border-[#3a2c28]/10 py-4 text-[1.6rem] font-light`}
               footer={
-                <div className="text-center">
+                <div>
                   <a
                     href="#booking"
-                    className="flex h-14 w-full items-center justify-center rounded-full bg-[#3a2c28] text-[15px] font-medium text-[#fbf6f1]"
+                    className="flex h-13 w-full items-center justify-center rounded-full bg-[#3a2c28] text-[15px] font-medium text-[#fbf6f1]"
                   >
-                    დაჯავშნე ვიზიტი
+                    ონლაინ ჯავშანი
                   </a>
-                  <p className="mt-4 text-[13px] text-[#7b6a64]">ორშ–შაბ 10:00–20:00 · ვაკე, თბილისი</p>
+                  <p className="mt-4 text-center text-[13px] leading-relaxed text-[#6f5f59]">
+                    {ADDRESS}, ვაკე
+                    <br />
+                    {hoursShort}
+                  </p>
                 </div>
               }
             />
@@ -200,307 +388,442 @@ export default function SalonDemo() {
 
       <main id="top">
         {/* ---------- Hero ---------- */}
-        <section className="relative overflow-hidden pt-7 pb-20 lg:pt-12 lg:pb-28">
-          <div
-            className="pointer-events-none absolute -top-40 -right-40 size-[34rem] rounded-full bg-[#f3e4dd] blur-3xl"
-            aria-hidden="true"
-          />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-8">
-            <div className="text-center lg:text-left">
-              <p className="salon-hero-in text-[12px] font-medium tracking-[0.3em] text-[#7d5f30]" style={delay(100)}>
-                სილამაზის სტუდია ვაკეში
+        <section className="pt-8 pb-14 sm:pt-12 lg:pt-14 lg:pb-20">
+          <div className={`${wrap} grid items-center gap-10 lg:grid-cols-[1fr_0.92fr] lg:gap-16`}>
+            <div>
+              <p className="salon-hero-in flex items-center gap-2 text-[13.5px] text-[#7d5f30]" style={delay(80)}>
+                <MapPin className="size-4" aria-hidden="true" />
+                ვაკე, {ADDRESS}
               </p>
               <h1
-                className={`${serifCls} salon-hero-in mt-5 text-[2.55rem] leading-[1.14] font-light tracking-[-0.01em] text-balance sm:text-6xl lg:text-[4.3rem] lg:leading-[1.08]`}
-                style={delay(200)}
+                className={`${serifCls} salon-hero-in mt-4 text-[2.4rem] leading-[1.15] font-light tracking-[-0.01em] text-balance sm:text-[3.4rem] lg:text-[3.9rem] lg:leading-[1.1]`}
+                style={delay(160)}
               >
-                სილამაზე, რომელიც <span className="text-[#a07a42]">შენ</span> გიხდება
+                სილამაზის სტუდია ვაკეში
               </h1>
               <p
-                className="salon-hero-in mx-auto mt-6 max-w-md text-[16px] leading-relaxed text-pretty text-[#7b6a64] sm:text-lg lg:mx-0"
-                style={delay(320)}
+                className="salon-hero-in mt-5 max-w-[30rem] text-[16px] leading-relaxed text-pretty text-[#6f5f59] sm:text-[17px]"
+                style={delay(260)}
               >
-                თმა, ფრჩხილები, მაკიაჟი და კანის მოვლა ერთ მყუდრო სივრცეში. მოდი დასასვენებლად — წახვალ გაბრწყინებული.
+                თმა, ფრჩხილები, მაკიაჟი და კანის მოვლა. 2016 წლიდან ვმუშაობთ ჭავჭავაძეზე, ვაკის პარკთან — პატარა, მშვიდი სალონი პირველ
+                სართულზე.
               </p>
-              <div
-                className="salon-hero-in mt-9 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start"
-                style={delay(440)}
-              >
-                <a
-                  href="#booking"
-                  className="inline-flex h-14 w-full items-center justify-center rounded-full bg-[#3a2c28] px-9 text-[15px] font-medium text-[#fbf6f1] shadow-[0_18px_40px_-18px_#3a2c28] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2c211e] sm:w-auto"
-                >
-                  დაჯავშნე ვიზიტი
-                </a>
-                <a
-                  href="#services"
-                  className="inline-flex h-14 items-center justify-center px-6 text-[15px] font-medium text-[#3a2c28] underline decoration-[#b4925a] decoration-1 underline-offset-[6px] transition hover:decoration-2"
-                >
-                  სერვისები და ფასები
-                </a>
+
+              <div className="salon-hero-in mt-6 text-[14px]" style={delay(340)}>
+                <OpenNow hours={openHours} className="font-medium text-[#3a2c28]" dotOpen="#5b8a5a" dotClosed="#b5543f" />
+                <p className="mt-0.5 text-[13.5px] text-[#7b6a64]">{hoursShort}</p>
               </div>
-              <ul
-                className="salon-hero-in mt-10 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[13.5px] text-[#7b6a64] lg:justify-start"
-                style={delay(560)}
+
+              <div className="salon-hero-in mt-7 grid grid-cols-[1.2fr_1fr] gap-2.5 sm:flex sm:gap-3" style={delay(420)}>
+                <button
+                  type="button"
+                  data-demo-action="book"
+                  className="inline-flex h-13 items-center justify-center rounded-full bg-[#3a2c28] px-4 text-[15px] font-medium whitespace-nowrap text-[#fbf6f1] transition duration-300 hover:-translate-y-0.5 hover:bg-[#2c211e] sm:px-8"
+                >
+                  <span className="max-[359px]:hidden">ონლაინ&nbsp;</span>
+                  ჯავშანი
+                </button>
+                <button
+                  type="button"
+                  data-demo-action="whatsapp"
+                  className="inline-flex h-13 items-center justify-center gap-2 rounded-full border border-[#3a2c28]/20 px-4 text-[15px] font-medium whitespace-nowrap text-[#3a2c28] transition-colors duration-300 hover:border-[#3a2c28]/45 sm:px-7"
+                >
+                  <WhatsAppIcon className="size-[18px] shrink-0 text-[#3f7d5c]" />
+                  WhatsApp
+                </button>
+              </div>
+
+              <a
+                href="#reviews"
+                className="salon-hero-in mt-7 inline-flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] text-[#6f5f59] transition-colors hover:text-[#3a2c28]"
+                style={delay(500)}
               >
-                <li className="flex items-center gap-2">
-                  <Clock className="size-4 text-[#b4925a]" aria-hidden="true" />
-                  ორშ–შაბ, 10:00–20:00
-                </li>
-                <li className="flex items-center gap-2">
-                  <MapPin className="size-4 text-[#b4925a]" aria-hidden="true" />
-                  ვაკე, თბილისი
-                </li>
-              </ul>
+                <Stars n={5} />
+                <span>
+                  <span className="font-semibold text-[#3a2c28]">4.8</span> · 137 შეფასება Google-ზე
+                </span>
+              </a>
             </div>
 
-            <div className="relative order-first mx-auto w-[76%] max-w-[19rem] sm:max-w-[24rem] lg:order-none lg:w-full lg:max-w-none">
-              <div className="salon-arch-in relative aspect-[4/5] overflow-hidden rounded-t-full bg-[#f3e4dd]">
+            <figure className="salon-hero-in" style={delay(200)}>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-[#efe3da] sm:aspect-[16/11] lg:aspect-[4/5]">
                 <Photo
-                  src="salon/hero"
+                  src="salon/g1"
                   priority
-                  alt="ქალი ტალღოვანი, მბზინავი თმით"
-                  sizes="(min-width: 1024px) 40vw, (min-width: 640px) 24rem, 76vw"
-                  className="absolute inset-0 size-full object-cover"
+                  alt="სტილისტი კლიენტს თმას უკეთებს სალონში, თაღოვანი განათებული სარკის წინ"
+                  sizes="(min-width: 1024px) 34rem, 92vw"
+                  className="luna-photo-in absolute inset-0 size-full object-cover object-[50%_42%]"
                 />
               </div>
-              <div
-                className="salon-hero-in absolute -bottom-5 -left-9 size-[6.5rem] overflow-hidden rounded-full border-[5px] border-[#fbf6f1] shadow-[0_20px_40px_-20px_rgb(58_44_40/0.5)] sm:size-36 lg:-bottom-7 lg:-left-10 lg:size-40"
-                style={delay(700)}
+              <figcaption className="mt-3 text-[13px] leading-snug text-[#74655f]">
+                სალონი ჭავჭავაძეზე: სამი სამუშაო სავარძელი და ცალკე ოთახი კოსმეტოლოგიისთვის.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        {/* ---------- Practical facts ---------- */}
+        <section aria-label="მოკლედ" className="border-y border-[#3a2c28]/10">
+          <ul className={`${wrap} grid grid-cols-2 lg:grid-cols-4`}>
+            {[
+              { icon: MapPin, t: 'ჭავჭავაძის 37', d: 'ვაკის პარკიდან 3 წუთში' },
+              { icon: Car, t: 'პარკინგი', d: 'შენობის წინ, ქუჩაზე' },
+              { icon: CreditCard, t: 'გადახდა', d: 'ბარათით ან ნაღდით' },
+              { icon: CalendarDays, t: '2016 წლიდან', d: '10 წელია ვაკეში' },
+            ].map(({ icon: Icon, t, d }, i) => (
+              <li
+                key={t}
+                className={`flex gap-3 py-5 sm:py-6 ${i % 2 ? 'pl-4 sm:pl-6' : 'pr-3'} ${i % 2 ? 'border-l border-[#3a2c28]/10' : ''} ${
+                  i > 1 ? 'border-t border-[#3a2c28]/10 lg:border-t-0' : ''
+                } lg:border-l lg:px-6 lg:first:border-l-0 lg:first:pl-0`}
               >
-                <Photo src="salon/curl" alt="თმის დახვევა" sizes="10rem" className="size-full object-cover" />
-              </div>
-              <div className="absolute -top-2 -right-9 grid size-[6.5rem] place-items-center sm:size-32 lg:-top-3 lg:-right-6" aria-hidden="true">
-                <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 size-full">
-                  <defs>
-                    <path id="luna-ring" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
-                  </defs>
-                  <text className={displayCls} fontSize="10.5" letterSpacing="2.6" fill="#7d5f30">
-                    <textPath href="#luna-ring">LUNA · BEAUTY STUDIO · TBILISI ·</textPath>
-                  </text>
-                </svg>
-                <span className="grid size-10 place-items-center rounded-full bg-[#3a2c28] text-[#e9cfc5] sm:size-11">✦</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Ribbon ---------- */}
-        <section aria-hidden="true" className="overflow-hidden border-y border-[#b4925a]/25 bg-[#f3e4dd] py-4">
-          <div className="marquee" style={{ '--speed': '38s' } as CSSProperties}>
-            {[0, 1].map((k) => (
-              <div key={k} className={`${serifCls} flex shrink-0 items-center gap-8 pr-8 text-[1.35rem] font-light text-[#3a2c28]/80`}>
-                {['თმა', 'ფრჩხილები', 'მაკიაჟი', 'კოსმეტოლოგია', 'წარბები', 'ვარცხნილობა', 'კანის მოვლა'].map((w) => (
-                  <span key={w} className="flex items-center gap-8">
-                    {w}
-                    <span className="text-[0.8rem] text-[#b4925a]">✦</span>
-                  </span>
-                ))}
-              </div>
+                <Icon className="mt-0.5 size-[18px] shrink-0 text-[#a07a42]" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-[14.5px] font-medium">{t}</p>
+                  <p className="mt-0.5 text-[13px] leading-snug text-[#7b6a64]">{d}</p>
+                </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </section>
 
-        {/* ---------- Services ---------- */}
-        <section id="services" className="py-24 sm:py-32">
-          <div className="mx-auto max-w-6xl px-5 lg:px-8">
-            <Heading
-              kicker="სერვისები"
-              title="ყველაფერი შენი სილამაზისთვის"
-              text="ფასები საორიენტაციოა: საბოლოო ღირებულება თმის სიგრძესა და პროცედურის სირთულეზეა დამოკიდებული."
-            />
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:gap-6">
-              {services.map((s, i) => (
-                <article
-                  key={s.title}
-                  data-reveal
-                  style={delay((i % 2) * 120)}
-                  className="rounded-[2rem] border border-[#3a2c28]/[0.08] bg-white/70 p-6 shadow-[0_30px_60px_-45px_rgb(58_44_40/0.45)] sm:p-8"
+        {/* ---------- Services & prices ---------- */}
+        <section id="services" className="py-20 sm:py-28" aria-labelledby="services-title">
+          <div className={wrap}>
+            <SectionHead id="services-title" title="სერვისები და ფასები">
+              <p>თმის ფასი სიგრძესა და სისქეზეა დამოკიდებული — ზუსტ თანხას ოსტატი დაწყებამდე გეტყვის. გვერდით მითითებული დრო საშუალოა.</p>
+            </SectionHead>
+
+            <nav aria-label="კატეგორიები" className="no-scrollbar -mx-5 mt-8 flex gap-2 overflow-x-auto px-5 lg:mx-0 lg:px-0">
+              {services.map((s) => (
+                <a
+                  key={s.id}
+                  href={`#${s.id}`}
+                  className="shrink-0 rounded-full border border-[#3a2c28]/15 px-4 py-2 text-[14px] whitespace-nowrap transition-colors hover:border-[#3a2c28]/40 hover:bg-white"
                 >
-                  <div className="flex items-center gap-5">
-                    <div className="size-[4.5rem] shrink-0 overflow-hidden rounded-full ring-1 ring-[#b4925a]/40 ring-offset-4 ring-offset-white sm:size-20">
-                      <Photo src={s.photo} alt={s.alt} sizes="80px" className="zoom-in size-full object-cover" />
-                    </div>
-                    <div>
-                      <p className={`${displayCls} text-[15px] text-[#b4925a] italic`}>0{i + 1}</p>
-                      <h3 className={`${serifCls} text-[1.6rem] leading-tight font-normal`}>{s.title}</h3>
-                    </div>
+                  {s.title}
+                </a>
+              ))}
+            </nav>
+
+            <div className="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-2">
+              {services.map((s, i) => (
+                <div key={s.id} id={s.id} data-reveal style={delay((i % 2) * 120)}>
+                  <div className="flex items-baseline justify-between gap-4 border-b border-[#3a2c28]/70 pb-3">
+                    <h3 className={`${serifCls} text-[1.45rem] leading-tight font-normal`}>{s.title}</h3>
+                    <p className="shrink-0 text-[12.5px] text-[#74655f]">{s.masters}</p>
                   </div>
-                  <ul className="mt-6 text-[15px]">
-                    {s.items.map(([name, price]) => (
-                      <li key={name} className="flex items-baseline gap-3 py-[11px]">
-                        <span>{name}</span>
-                        <span className="min-w-6 flex-1 translate-y-[-3px] border-b border-dotted border-[#b4925a]/60" aria-hidden="true" />
-                        <span className={`${serifCls} shrink-0 font-medium whitespace-nowrap text-[#7d5f30]`}>{price}</span>
+                  <ul>
+                    {s.items.map(([name, time, price]) => (
+                      <li key={name} className="flex items-start justify-between gap-4 border-b border-[#3a2c28]/[0.08] py-3">
+                        <div className="min-w-0">
+                          <p className="text-[15.5px] leading-snug">{name}</p>
+                          <p className="mt-0.5 text-[13px] text-[#74655f]">{time}</p>
+                        </div>
+                        <p className="shrink-0 pt-px text-[15.5px] font-medium whitespace-nowrap text-[#6b4f27]">{price}</p>
                       </li>
                     ))}
                   </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- Gallery ---------- */}
-        <section id="gallery" className="pb-24 sm:pb-32">
-          <div className="mx-auto max-w-6xl px-5 lg:px-8">
-            <Heading kicker="გალერეა" title="ჩვენი ნამუშევრები" text="ცოტა რამ იმისგან, რასაც ყოველდღე ვაკეთებთ." />
-            <div className="mt-14 columns-2 gap-3 sm:gap-4 lg:columns-3 lg:gap-5">
-              {gallery.map((g, i) => (
-                <figure
-                  key={g.src}
-                  data-reveal
-                  style={delay((i % 3) * 100)}
-                  className="group relative mb-3 break-inside-avoid overflow-hidden rounded-[1.4rem] bg-[#f3e4dd] sm:mb-4 lg:mb-5"
-                >
-                  <Photo
-                    src={g.src}
-                    alt={g.alt}
-                    sizes="(min-width: 1024px) 360px, 46vw"
-                    className="h-auto w-full transition duration-[1.2s] ease-out group-hover:scale-[1.05]"
-                  />
-                  <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#3a2c28]/70 to-transparent p-4 pt-10 text-[13px] text-[#fbf6f1] opacity-0 transition duration-500 group-hover:opacity-100">
-                    {g.alt}
-                  </figcaption>
-                </figure>
+                  <p className="mt-3 text-[13.5px] leading-relaxed text-[#7b6a64]">{s.note}</p>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
         {/* ---------- Team ---------- */}
-        <section id="team" className="bg-[#f3e4dd] py-24 sm:py-32">
-          <div className="mx-auto max-w-6xl lg:px-8">
-            <div className="px-5 lg:px-0">
-              <Heading
-                kicker="გუნდი"
-                title="ხელები, რომლებსაც ენდობი"
-                text="თითოეული ოსტატი საქმეს გულით აკეთებს და ახალ ტექნიკებს მუდმივად სწავლობს."
-              />
-            </div>
-            <div className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-5 px-5 pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0">
+        <section id="team" className="bg-[#f4ebe4] py-20 sm:py-28" aria-labelledby="team-title">
+          <div className={wrap}>
+            <SectionHead id="team-title" title="ოსტატები">
+              <p>სამი ძირითადი ოსტატი და ორი ახალგაზრდა კოლეგა. ჯავშნისას შეგიძლია კონკრეტული ოსტატი აირჩიო.</p>
+            </SectionHead>
+
+            <div className="mt-12 grid gap-8 md:grid-cols-3 md:gap-8">
               {team.map((m, i) => (
-                <article key={m.name} data-reveal style={delay(i * 130)} className="group w-[74%] shrink-0 snap-start sm:w-[46%] md:w-auto">
-                  <div className="relative aspect-[3/4] overflow-hidden rounded-t-full bg-[#e9cfc5]">
+                <article
+                  key={m.name}
+                  data-reveal
+                  style={delay(i * 110)}
+                  className="grid grid-cols-[6.5rem_1fr] items-start gap-5 sm:grid-cols-[8rem_1fr] md:block"
+                >
+                  <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-[#e9dbd1] md:aspect-[1/1]">
                     <Photo
                       src={m.photo}
-                      alt={`${m.name} — ${m.role}`}
-                      sizes="(min-width: 768px) 30vw, 74vw"
-                      className="zoom-in size-full object-cover grayscale-[0.85] transition duration-700 group-hover:grayscale-0"
+                      alt={`${m.name}, ${m.role}`}
+                      sizes="(min-width: 768px) 30vw, 8rem"
+                      className="zoom-in size-full object-cover object-[50%_30%] [filter:grayscale(1)_sepia(.16)_contrast(1.03)]"
                     />
                   </div>
-                  <h3 className={`${serifCls} mt-5 text-[1.7rem] font-light`}>{m.name}</h3>
-                  <p className="mt-1 text-[14px] font-medium text-[#7d5f30]">{m.role}</p>
-                  <p className="mt-1 text-[14px] text-[#7b6a64]">{m.skills}</p>
+                  <div className="md:mt-5">
+                    <h3 className={`${serifCls} text-[1.3rem] leading-tight font-normal md:text-[1.45rem]`}>{m.name}</h3>
+                    <p className="mt-1 text-[14px] text-[#6b4f27]">
+                      {m.role} · <span className="whitespace-nowrap">{m.years}</span>
+                    </p>
+                    <p className="mt-2 text-[14.5px] leading-relaxed text-[#6f5f59]">{m.text}</p>
+                    <button
+                      type="button"
+                      data-demo-action="book"
+                      className="mt-3 text-[14px] font-medium text-[#3a2c28] underline decoration-[#b4925a]/60 underline-offset-4 transition hover:decoration-[#3a2c28]"
+                    >
+                      ჩაეწერე {m.first}
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
-            <p className="mt-6 px-5 text-center text-[12.5px] text-[#65544e] md:hidden" aria-hidden="true">
-              ← გადაფურცლე →
+            <p data-reveal className="mt-10 text-[14.5px] text-[#6f5f59]">
+              გუნდში ასევე არიან მარიამი — თმის სტილისტი და სოფო — მანიკიურის ოსტატი.
             </p>
           </div>
         </section>
 
-        {/* ---------- Hours + map ---------- */}
-        <section id="contact" className="py-24 sm:py-32">
-          <div className="mx-auto grid max-w-6xl items-stretch gap-6 px-5 lg:grid-cols-2 lg:gap-8 lg:px-8">
-            <div data-reveal className="rounded-[2rem] border border-[#3a2c28]/[0.08] bg-white/70 p-7 sm:p-10">
-              <p className="text-[12px] font-medium tracking-[0.28em] text-[#7d5f30]">კონტაქტი</p>
-              <h2 className={`${serifCls} mt-4 text-[2rem] leading-tight font-light sm:text-[2.6rem]`}>გელოდებით ვაკეში</h2>
-              <h3 className="mt-8 flex items-center gap-2 text-[13px] font-semibold tracking-wide text-[#3a2c28]">
-                <Clock className="size-4 text-[#b4925a]" aria-hidden="true" />
-                სამუშაო საათები
-              </h3>
-              <dl className="mt-3 text-[15px]">
-                {hours.map(([d, h]) => (
-                  <div key={d} className="flex items-baseline justify-between gap-4 border-b border-[#3a2c28]/[0.08] py-3">
-                    <dt className="text-[#7b6a64]">{d}</dt>
-                    <dd className={`${serifCls} font-medium whitespace-nowrap`}>{h}</dd>
+        {/* ---------- Works ---------- */}
+        <section id="works" className="py-20 sm:py-28" aria-labelledby="works-title">
+          <div className={wrap}>
+            <SectionHead id="works-title" title="ნამუშევრები">
+              <p>
+                ბოლო თვეების ნამუშევრები. მეტს ვდებთ Instagram-ზე —{' '}
+                <span className="font-medium whitespace-nowrap text-[#3a2c28]">{INSTAGRAM}</span>
+              </p>
+            </SectionHead>
+            <div className="mt-12 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
+              {works.map((w, i) => (
+                <figure key={w.src} data-reveal style={delay((i % 4) * 90)}>
+                  <div className="luna-shot aspect-[4/5] overflow-hidden rounded-xl bg-[#efe3da]">
+                    <Photo
+                      src={w.src}
+                      alt={w.alt}
+                      sizes="(min-width: 1024px) 270px, 46vw"
+                      className="size-full object-cover"
+                      style={w.pos ? { objectPosition: w.pos } : undefined}
+                    />
                   </div>
-                ))}
-              </dl>
-              <div className="mt-8 grid gap-3 text-[15px]">
-                <p className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 size-[18px] shrink-0 text-[#b4925a]" aria-hidden="true" />
-                  ჭავჭავაძის გამზირი, ვაკე, თბილისი
-                </p>
-                <button type="button" data-demo-action="call" className="flex items-center gap-3 text-left transition hover:text-[#7d5f30]">
-                  <Phone className="size-[18px] shrink-0 text-[#b4925a]" aria-hidden="true" />
-                  +995 5XX XX XX XX
-                </button>
+                  <figcaption className="mt-2 text-[12.5px] leading-snug text-[#7b6a64]">{w.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ---------- Reviews ---------- */}
+        <section id="reviews" className="border-t border-[#3a2c28]/10 py-20 sm:py-28" aria-labelledby="reviews-title">
+          <div className={wrap}>
+            <div data-reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+              <h2 id="reviews-title" className={`${serifCls} text-[2rem] leading-[1.2] font-light sm:text-[2.6rem]`}>
+                შეფასებები
+              </h2>
+              <div className="flex items-center gap-4">
+                <p className={`${serifCls} text-[2.6rem] leading-none font-light`}>4.8</p>
+                <div>
+                  <Stars n={5} />
+                  <p className="mt-1 text-[13px] text-[#7b6a64]">137 შეფასება Google-ზე</p>
+                </div>
               </div>
             </div>
-            <div data-reveal style={delay(120)} className="min-h-[20rem] overflow-hidden rounded-[2rem] border border-[#3a2c28]/[0.08]">
-              <DemoMap
-                className="h-full min-h-[20rem]"
-                label="ლუნა"
-                query="ვაკე, თბილისი"
-                colors={{
-                  land: '#f7ede7',
-                  block: '#efdcd3',
-                  road: '#ffffff',
-                  park: '#e4e4d0',
-                  water: '#eadbe0',
-                  pin: '#3a2c28',
-                  pinText: '#fbf6f1',
-                }}
-              />
+
+            <div className="mt-10 grid gap-4 md:grid-cols-3 md:gap-6">
+              {reviews.map((r, i) => (
+                <figure
+                  key={r.name}
+                  data-reveal
+                  style={delay(i * 110)}
+                  className="flex flex-col rounded-2xl border border-[#3a2c28]/10 bg-white/60 p-5 sm:p-6"
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className="grid size-9 shrink-0 place-items-center rounded-full text-[14px] font-semibold text-white"
+                      style={{ background: r.color }}
+                      aria-hidden="true"
+                    >
+                      {r.name.charAt(0)}
+                    </span>
+                    <figcaption className="min-w-0">
+                      <p className="text-[14.5px] font-medium">{r.name}</p>
+                      <p className="flex items-center gap-2 text-[12.5px] text-[#74655f]">
+                        <Stars n={r.stars} className="[&_svg]:size-3" />
+                        {r.when}
+                      </p>
+                    </figcaption>
+                  </div>
+                  <blockquote className="mt-4 text-[15px] leading-relaxed text-[#4a3a35]">{r.text}</blockquote>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ---------- Booking ---------- */}
-        <section id="booking" className="px-3 pb-20 sm:px-5 sm:pb-28">
-          <div
-            data-reveal
-            className="relative mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-[#3a2c28] px-6 py-20 text-center text-[#fbf6f1] sm:px-12 sm:py-28"
-          >
-            <Photo
-              src="salon/interior"
-              alt=""
-              sizes="(min-width: 1152px) 1152px, 100vw"
-              className="zoom-in absolute inset-0 size-full object-cover opacity-25"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#3a2c28]/40 via-[#3a2c28]/70 to-[#3a2c28]" aria-hidden="true" />
-            <div className="relative mx-auto max-w-2xl">
-              <p className={`${displayCls} text-[1.5rem] text-[#e9cfc5] italic`}>your moment</p>
-              <h2 className={`${serifCls} mt-3 text-[2.4rem] leading-[1.15] font-light text-balance sm:text-6xl`}>დაჯავშნე შენი დრო</h2>
-              <p className="mx-auto mt-5 max-w-lg text-[16px] leading-relaxed text-pretty text-[#fbf6f1]/75 sm:text-lg">
-                მოგვწერე, რომელი სერვისი გაინტერესებს და როდის გინდა მოსვლა — უახლოეს თავისუფალ დროს შეგითანხმებთ.
+        <section id="booking" className="bg-[#f4ebe4] py-20 sm:py-28" aria-labelledby="booking-title">
+          <div className={`${wrap} grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16`}>
+            <div data-reveal>
+              <h2 id="booking-title" className={`${serifCls} text-[2rem] leading-[1.2] font-light sm:text-[2.6rem]`}>
+                ჯავშანი
+              </h2>
+              <p className="mt-4 max-w-md text-[15.5px] leading-relaxed text-pretty text-[#6f5f59] sm:text-[16.5px]">
+                აირჩიე სერვისი და მოსახერხებელი დრო. დაგიდასტურებთ ზარით ან WhatsApp-ით — სამუშაო საათებში, ჩვეულებრივ, 30 წუთში.
               </p>
-              <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-                <button
-                  type="button"
-                  data-demo-action="whatsapp"
-                  className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-[#e9cfc5] px-8 text-[15px] font-semibold text-[#3a2c28] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f3e4dd]"
-                >
-                  <WhatsAppIcon className="size-5" />
-                  დაჯავშნე WhatsApp-ით
-                </button>
+              <p className="mt-4 text-[15px] text-[#6f5f59]">
+                თუ გეჩქარება, დაგვირეკე:{' '}
                 <button
                   type="button"
                   data-demo-action="call"
-                  className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full border border-[#fbf6f1]/35 px-8 text-[15px] font-medium transition duration-300 hover:bg-[#fbf6f1]/10"
+                  className="font-medium whitespace-nowrap text-[#3a2c28] underline decoration-[#b4925a]/60 underline-offset-4 hover:decoration-[#3a2c28]"
                 >
-                  <Phone className="size-[18px]" aria-hidden="true" />
-                  დარეკვა
+                  {DEMO_PHONE}
+                </button>
+              </p>
+
+              <h3 className="mt-10 text-[15px] font-semibold">ვიზიტამდე კარგია იცოდე</h3>
+              <ul className="mt-4 space-y-3.5">
+                {goodToKnow.map((t) => (
+                  <li key={t} className="flex gap-3 text-[14.5px] leading-relaxed text-[#5f504a]">
+                    <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-[#b4925a]" aria-hidden="true" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <form
+              data-demo-form
+              data-reveal
+              style={delay(120)}
+              className="rounded-[1.5rem] border border-[#3a2c28]/10 bg-[#fffdfb] p-5 shadow-[0_24px_50px_-40px_rgb(58_44_40/0.5)] sm:p-8"
+            >
+              <div className="grid gap-4 sm:grid-cols-2">
+                <Field label="სერვისი" htmlFor="b-service">
+                  <Select
+                    id="b-service"
+                    name="service"
+                    options={[
+                      'ქალის შეჭრა',
+                      'შეღებვა ან ბალაიაჟი',
+                      'ბრაშინგი, ვარცხნილობა',
+                      'მანიკური, პედიკური',
+                      'მაკიაჟი',
+                      'წარბები, წამწამები',
+                      'კოსმეტოლოგია',
+                      'ჯერ არ ვიცი, მირჩიეთ',
+                    ]}
+                  />
+                </Field>
+                <Field label="ოსტატი" htmlFor="b-master">
+                  <Select id="b-master" name="master" options={['არ აქვს მნიშვნელობა', 'ანა', 'მარიამი', 'ნინო', 'სოფო', 'თამარ']} />
+                </Field>
+                <Field label="დღე" htmlFor="b-day">
+                  <Select id="b-day" name="day" options={['დღეს', 'ხვალ', 'ზეგ', 'ამ კვირაში', 'შემდეგ კვირაში']} />
+                </Field>
+                <Field label="დრო" htmlFor="b-time">
+                  <Select id="b-time" name="time" options={['ნებისმიერ დროს', 'დილით, 10–13', 'შუადღისას, 13–17', 'საღამოს, 17–20']} />
+                </Field>
+                <Field label="სახელი" htmlFor="b-name">
+                  <input id="b-name" name="name" type="text" autoComplete="given-name" placeholder="შენი სახელი" className="luna-field" />
+                </Field>
+                <Field label="ტელეფონი" htmlFor="b-phone">
+                  <input
+                    id="b-phone"
+                    name="phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="მობილურის ნომერი"
+                    className="luna-field"
+                  />
+                </Field>
+                <div className="sm:col-span-2">
+                  <Field label="კომენტარი" htmlFor="b-note" hint="არასავალდებულო">
+                    <textarea
+                      id="b-note"
+                      name="note"
+                      rows={3}
+                      placeholder="მაგ.: თმა მხრებამდე მაქვს, ფერის შეცვლა მინდა"
+                      className="luna-field"
+                    />
+                  </Field>
+                </div>
+              </div>
+              <button
+                type="submit"
+                className="mt-6 flex h-13 w-full items-center justify-center rounded-full bg-[#3a2c28] text-[15px] font-medium text-[#fbf6f1] transition-colors hover:bg-[#2c211e]"
+              >
+                ჯავშნის მოთხოვნა
+              </button>
+              <p className="mt-3 text-center text-[12.5px] text-[#74655f]">ჯავშანი დადასტურდება ჩვენი პასუხის შემდეგ.</p>
+            </form>
+          </div>
+        </section>
+
+        {/* ---------- Address, hours, map ---------- */}
+        <section id="contact" className="py-20 sm:py-28" aria-labelledby="contact-title">
+          <div className={`${wrap} grid gap-10 lg:grid-cols-2 lg:items-start lg:gap-16`}>
+            <div data-reveal>
+              <h2 id="contact-title" className={`${serifCls} text-[2rem] leading-[1.2] font-light sm:text-[2.6rem]`}>
+                მისამართი და საათები
+              </h2>
+
+              <p className="mt-6 text-[16.5px] font-medium">{ADDRESS}, თბილისი</p>
+              <p className="mt-1 text-[14.5px] leading-relaxed text-[#6f5f59]">
+                ვაკის პარკიდან 3 წუთის სავალზე, პირველი სართული. შესასვლელი ქუჩიდანაა, აფთიაქის გვერდით.
+              </p>
+
+              <div className="mt-8">
+                <OpenNow hours={openHours} className="text-[14px] font-medium" dotOpen="#5b8a5a" dotClosed="#b5543f" />
+                <dl className="mt-2 text-[15px]">
+                  {hours.map(([d, h]) => (
+                    <div key={d} className="flex items-baseline justify-between gap-4 border-b border-[#3a2c28]/10 py-3">
+                      <dt className="text-[#6f5f59]">{d}</dt>
+                      <dd className="font-medium whitespace-nowrap tabular-nums">{h}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <button
+                  type="button"
+                  data-demo-action="call"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#3a2c28]/20 px-6 text-[15px] font-medium transition-colors hover:border-[#3a2c28]/45"
+                >
+                  <Phone className="size-4 text-[#a07a42]" aria-hidden="true" />
+                  {DEMO_PHONE}
+                </button>
+                <button
+                  type="button"
+                  data-demo-action="whatsapp"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[#3a2c28]/20 px-6 text-[15px] font-medium transition-colors hover:border-[#3a2c28]/45"
+                >
+                  <WhatsAppIcon className="size-[18px] text-[#3f7d5c]" />
+                  WhatsApp
                 </button>
               </div>
+              <p className="mt-5 flex items-center gap-2 text-[14.5px] text-[#6f5f59]">
+                <InstagramIcon className="size-4 text-[#a07a42]" />
+                Instagram: <span className="font-medium text-[#3a2c28]">{INSTAGRAM}</span>
+              </p>
+            </div>
+
+            <div data-reveal style={delay(120)}>
+              <RealMap
+                lat={41.7099}
+                lon={44.7585}
+                label="Luna"
+                query={`${ADDRESS}, თბილისი`}
+                className="aspect-[4/3] rounded-3xl border border-[#3a2c28]/10 bg-[#efe3da] lg:aspect-[5/4]"
+                mapClassName="[filter:grayscale(.45)_sepia(.15)]"
+                buttonClassName="bg-[#fbf6f1] text-[#3a2c28]"
+              />
             </div>
           </div>
         </section>
       </main>
 
       <footer className="border-t border-[#3a2c28]/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-5 py-12 text-center md:flex-row md:justify-between md:text-left lg:px-8">
+        <div className={`${wrap} flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between`}>
           <Wordmark />
-          <p className="text-[13.5px] text-[#7b6a64]">ჭავჭავაძის გამზირი, ვაკე · ორშ–შაბ 10:00–20:00 · +995 5XX XX XX XX</p>
-          <p className="text-[12.5px] text-[#7b6a64]">
-            © ლუნა ·{' '}
-            <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-              ფოტოები: Unsplash
-            </a>
+          <p className="text-[13.5px] leading-relaxed text-[#6f5f59]">
+            {ADDRESS}, ვაკე · {DEMO_PHONE} · {INSTAGRAM}
           </p>
+          <p className="text-[12.5px] text-[#74655f]">© 2016–2026 Luna</p>
         </div>
       </footer>
 
@@ -509,7 +832,7 @@ export default function SalonDemo() {
         callClassName="border border-[#3a2c28]/25 text-[#3a2c28]"
         whatsappClassName="bg-[#3a2c28] text-[#fbf6f1]"
       />
-      <DemoRuntime demo="ლუნა" />
+      <DemoRuntime demo="Luna" />
     </div>
   )
 }

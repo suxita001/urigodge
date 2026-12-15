@@ -3,10 +3,9 @@ import { site, whatsappLink } from '@/config/site'
 import { LogoMark, WhatsAppIcon } from './icons'
 
 export const nav = [
-  { href: '#services', label: 'სერვისები' },
-  { href: '#works', label: 'საიტები' },
-  { href: '#motion', label: 'მოუშენი' },
-  { href: '#process', label: 'პროცესი' },
+  { href: '#works', label: 'ნამუშევრები' },
+  { href: '#process', label: 'როგორ ვმუშაობთ' },
+  { href: '#features', label: 'რა შედის' },
   { href: '#pricing', label: 'ფასები' },
   { href: '#faq', label: 'კითხვები' },
 ]

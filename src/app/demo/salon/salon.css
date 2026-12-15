@@ -1,0 +1,68 @@
+/* Luna (salon demo): only what Tailwind classes can't say neatly. Scoped to .demo-salon. */
+
+/* Anchors land below the sticky header */
+html:has(.demo-salon) {
+  scroll-padding-top: 5.5rem;
+}
+
+/* Hero photo settles into place once, slowly */
+.luna-photo-in {
+  animation: luna-photo 1.6s cubic-bezier(0.2, 0.65, 0.2, 1) both;
+}
+@keyframes luna-photo {
+  from {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+}
+
+/* Work photos: a very small zoom on hover, only where there is a mouse */
+.luna-shot img {
+  transition: transform 1.2s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+@media (hover: hover) {
+  .luna-shot:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* Form fields */
+.demo-salon .luna-field {
+  width: 100%;
+  height: 3rem;
+  border: 1px solid rgb(58 44 40 / 0.16);
+  border-radius: 0.875rem;
+  background: #fff;
+  padding: 0 1rem;
+  font-size: 16px; /* 16px so phones don't zoom in on focus */
+  color: #3a2c28;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.demo-salon textarea.luna-field {
+  height: auto;
+  min-height: 5.5rem;
+  padding: 0.75rem 1rem;
+  resize: vertical;
+}
+.demo-salon select.luna-field {
+  appearance: none;
+  padding-right: 2.5rem;
+}
+.demo-salon .luna-field::placeholder {
+  color: #9a8a84;
+}
+.demo-salon .luna-field:focus {
+  outline: none;
+  border-color: #a07a42;
+  box-shadow: 0 0 0 3px rgb(180 146 90 / 0.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .luna-photo-in {
+    animation: none;
+  }
+  .luna-shot img {
+    transition: none;
+  }
+}

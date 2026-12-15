@@ -3,13 +3,13 @@ import { whatsappLink } from '@/config/site'
 import { Container, delay, SectionHeading } from '../ui'
 
 const audiences = [
-  { icon: Sparkles, title: 'სილამაზის სალონები', text: 'ჯავშანი საიტზე, ახალი სერვისები Reels-ში.' },
+  { icon: Sparkles, title: 'სილამაზის სალონები', text: 'სერვისები, ფასები და ონლაინ ჯავშანი.' },
   { icon: Scissors, title: 'ბარბერები', text: 'ნამუშევრების გალერეა და სწრაფი ჩაწერა.' },
-  { icon: Coffee, title: 'კაფეები', text: 'მენიუ საიტზე, ახალი კერძები პოსტებში.' },
+  { icon: Coffee, title: 'კაფეები', text: 'მენიუ, საათები და მისამართი რუკაზე.' },
   { icon: Smile, title: 'სტომატოლოგია', text: 'მომსახურება, ექიმები და ვიზიტზე ჩაწერა.' },
-  { icon: Dumbbell, title: 'ფიტნესი', text: 'განრიგი საიტზე, ვარჯიშები ვიდეოში.' },
+  { icon: Dumbbell, title: 'ფიტნესი', text: 'განრიგი, ტრენერები და აბონემენტები.' },
   { icon: Wrench, title: 'ხელოსნები', text: 'სერვისები, ფოტოები და ერთი შეხებით დარეკვა.' },
-  { icon: Mountain, title: 'ტურიზმი', text: 'ტურები საიტზე, მთები Reels-ში.' },
+  { icon: Mountain, title: 'ტურიზმი', text: 'ტურები, ფასები და ადგილის დაჯავშნა.' },
 ]
 
 export function Audience() {
@@ -19,7 +19,7 @@ export function Audience() {
         <SectionHeading
           eyebrow="ვისთვის"
           title="პატარა ბიზნესებისთვის"
-          lead="კლიენტები შენს ბიზნესს Google-ში და Instagram-ზე ეძებენ. ჩვენ ორივეგან გამოგაჩენთ. განსაკუთრებით კარგად ერგება:"
+          lead="კლიენტები ბიზნესს Google-ში ეძებენ. საიტი გაჩენს იქ, სადაც გეძებენ, და ერთ გვერდზე აჩვენებს, რატომ უნდა აგირჩიონ. განსაკუთრებით კარგად ერგება:"
         />
 
         <ul className="mt-12 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">

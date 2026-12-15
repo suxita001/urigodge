@@ -261,6 +261,37 @@ details.faq[open]::details-content {
   block-size: calc-size(auto, size);
 }
 
+/* ---------- Hero: demo screenshots take turns (5 s each, 20 s loop); the first one has no class and stays underneath ---------- */
+
+.hero-slide {
+  animation: hero-slide 20s linear infinite backwards;
+  animation-delay: calc(var(--i, 0) * 5s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    display: none;
+  }
+}
+
+@keyframes hero-slide {
+  0% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* ---------- Background texture ---------- */
 
 .grid-bg {
