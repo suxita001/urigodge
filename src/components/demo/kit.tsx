@@ -107,6 +107,7 @@ export function RealMap({
   className = '',
   mapClassName = '',
   buttonClassName = 'bg-white/95 text-[#111]',
+  creditClassName = 'text-black/55 [text-shadow:0_0_3px_#fff]',
 }: {
   lat: number
   lon: number
@@ -117,6 +118,8 @@ export function RealMap({
   className?: string
   mapClassName?: string
   buttonClassName?: string
+  /** The © OpenStreetMap line: keep it readable on the map's colours. */
+  creditClassName?: string
 }) {
   const dLon = zoom === 'street' ? 0.006 : 0.016
   const dLat = dLon * 0.62
@@ -150,7 +153,7 @@ export function RealMap({
           რუკაზე ნახვა ↗
         </span>
       </a>
-      <span className="pointer-events-none absolute right-1.5 bottom-1 text-[10px] text-black/55 [text-shadow:0_0_3px_#fff]">
+      <span className={`pointer-events-none absolute right-1.5 bottom-1 text-[10px] ${creditClassName}`}>
         © OpenStreetMap
       </span>
     </div>
