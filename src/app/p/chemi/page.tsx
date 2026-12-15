@@ -46,7 +46,7 @@ export default function PersonalList() {
                 href={pitchLink(p)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-wa px-5 text-[14.5px] font-semibold text-[#06281a] transition hover:brightness-105"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-wa px-4 text-[14.5px] whitespace-nowrap font-semibold text-[#06281a] transition hover:brightness-105"
               >
                 <WhatsAppIcon className="size-[18px]" />
                 გაუგზავნე მფლობელს

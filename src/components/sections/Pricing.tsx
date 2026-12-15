@@ -74,8 +74,8 @@ export function Pricing() {
                   rel="noopener noreferrer"
                   className={`mt-8 w-full ${s.featured ? buttonStyles.primary : buttonStyles.secondary}`}
                 >
-                  <WhatsAppIcon className="size-5" />
-                  მინდა „{s.name}“
+                  <WhatsAppIcon className="size-5 max-[379px]:hidden" />
+                  <span className="whitespace-nowrap">მინდა „{s.name}“</span>
                 </a>
               </article>
             </div>
@@ -87,12 +87,12 @@ export function Pricing() {
             <h3 className="text-lg font-semibold">დამატებით, თუ დაგჭირდება</h3>
             <ul className="mt-4 divide-y divide-line border-t border-line text-[15px]">
               {extras.map((e) => (
-                <li key={e.name} className="flex items-baseline justify-between gap-4 py-3.5 last:pb-0">
-                  <span className="min-w-0">
+                <li key={e.name} className="py-3.5 last:pb-0">
+                  <div className="flex items-baseline justify-between gap-4">
                     <span className="font-medium">{e.name}</span>
-                    {e.note ? <span className="mt-0.5 block text-[13px] leading-snug text-muted">{e.note}</span> : null}
-                  </span>
-                  <span className="text-right font-semibold whitespace-nowrap">{e.price}</span>
+                    <span className={`text-right font-semibold ${e.price.includes(' ') ? 'text-balance' : 'whitespace-nowrap'}`}>{e.price}</span>
+                  </div>
+                  {e.note ? <p className="mt-0.5 text-[13px] leading-snug text-muted">{e.note}</p> : null}
                 </li>
               ))}
             </ul>

@@ -48,7 +48,7 @@ export function Header() {
             rel="noopener noreferrer"
             className="inline-flex h-10 items-center gap-2 rounded-full bg-fg px-4 text-sm font-semibold text-bg transition hover:-translate-y-0.5 hover:opacity-90"
           >
-            <WhatsAppIcon className="size-4" />
+            <WhatsAppIcon className="size-4 max-[359px]:hidden" />
             მოგვწერე
           </a>
         </div>

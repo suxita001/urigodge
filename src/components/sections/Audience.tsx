@@ -33,7 +33,7 @@ export function Audience() {
               <span className="grid size-11 place-items-center rounded-2xl bg-accent-soft text-accent-text transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-5 text-[14.5px] leading-snug font-semibold sm:text-lg">{title}</h3>
+              <h3 className="mt-5 text-[14.5px] leading-snug font-semibold min-[360px]:max-[399px]:text-[13.5px] sm:text-lg">{title}</h3>
               <p className="mt-1.5 text-[13px] leading-relaxed text-muted sm:text-sm">{text}</p>
             </li>
           ))}

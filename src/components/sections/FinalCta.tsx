@@ -6,7 +6,7 @@ export function FinalCta() {
       <Container>
         <div
           data-reveal
-          className="relative isolate overflow-hidden rounded-[2rem] bg-[#121212] px-6 py-16 text-center text-white ring-1 ring-white/10 sm:px-12 sm:py-24 dark:bg-[#18181a]"
+          className="relative isolate overflow-hidden rounded-[2rem] bg-[#121212] px-4 py-16 text-center text-white ring-1 ring-white/10 sm:px-12 sm:py-24 dark:bg-[#18181a]"
         >
           <div
             aria-hidden="true"
@@ -22,7 +22,7 @@ export function FinalCta() {
             <span className="mt-2 block text-white/75">მოგვწერე დღეს — 48 საათში ნახავ შენს საიტს</span>
           </h2>
           <div className="mt-10 flex justify-center">
-            <WhatsAppButton className="h-14 px-8 text-base" />
+            <WhatsAppButton className="h-14 w-full max-w-sm px-4 text-base whitespace-nowrap sm:w-auto sm:px-8" />
           </div>
           <p className="mt-5 text-sm text-white/70">გადაიხდი მხოლოდ მაშინ, თუ მოგეწონა</p>
         </div>
