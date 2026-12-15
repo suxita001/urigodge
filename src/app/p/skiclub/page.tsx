@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { Noto_Sans_Georgian } from 'next/font/google'
 import { preconnect } from 'react-dom'
-import { ArrowRight, Clock, CloudSun, Gauge, Mail, MapPin, Phone, ShieldCheck, Star, UserRound, Wrench, Zap } from 'lucide-react'
+import { Clock, CloudSun, Gauge, Mail, MapPin, Phone, ShieldCheck, Star, UserRound, Wrench, Zap } from 'lucide-react'
 import { offer } from '@/config/personal'
 import { InstagramIcon, WhatsAppIcon } from '@/components/icons'
 import { delay } from '@/components/ui'
@@ -12,7 +12,7 @@ import { MobileMenu } from '@/components/demo/MobileMenu'
 import { OpenNow, type Hours } from '@/components/demo/OpenNow'
 import { Unsplash } from '@/components/demo/Unsplash'
 import { lesson } from './data'
-import { Booking, GiftCard, Planner, Prices, SlopeSim } from './widgets'
+import { GiftCard, Planner, Prices, SlopeSim } from './widgets'
 import './ski.css'
 
 // Variable width axis: the headings use it narrow, like the capitals on the club's own cover.
@@ -82,9 +82,8 @@ const photos = {
 const notes = {
   call: { title: 'აქ კლიენტი დაგირეკავთ', text: `რეალურ საიტზე ამ ღილაკით კლიენტი ერთი შეხებით დარეკავს ${biz.phone}-ზე — ნომრის აკრეფა არ დასჭირდება.` },
   whatsapp: { title: 'აქ WhatsApp-ზე მოგწერენ', text: 'კლიენტს თქვენთან ჩატი გაეხსნება უკვე მზა ტექსტით: რომელი გაკვეთილი უნდა და როდის. თქვენ მხოლოდ პასუხობთ.' },
-  book: { title: 'ჯავშანი პირდაპირ თქვენთან', text: 'სახელი, ტელეფონი, დღე და საათი თქვენს WhatsApp-ზე მოვა. დაადასტურებთ ერთი პასუხით.' },
   gift: { title: 'სერტიფიკატის შეკვეთა', text: 'კლიენტი ირჩევს სერტიფიკატს და წერს სახელს — შეკვეთა თქვენს WhatsApp-ზე მოვა. დეკემბერში ეს კარგი დამატებითი შემოსავალია.' },
-  service: { title: 'სერვისის ჯავშანი', text: 'კლიენტი წერს, რა უნდა გაკეთდეს და როდის მოიტანს — მოთხოვნა თქვენს WhatsApp-ზე მოვა.' },
+  service: { title: 'სერვისის მოთხოვნა', text: 'კლიენტი წერს, რა უნდა გაკეთდეს და როდის მოიტანს — მოთხოვნა თქვენს WhatsApp-ზე მოვა.' },
 }
 
 const why = [
@@ -190,12 +189,13 @@ export default function SkiClubDemo() {
               <Phone className="size-4 text-[#1f63d1]" aria-hidden="true" />
               {biz.phone}
             </button>
-            <a href="#booking" className="inline-flex h-11 items-center rounded-full bg-[#1f63d1] px-5 text-[14.5px] font-semibold text-white transition hover:bg-[#1a55b4]">
-              ჯავშანი
-            </a>
+            <button type="button" data-demo-action="whatsapp" className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1f63d1] px-5 text-[14.5px] font-semibold text-white transition hover:bg-[#1a55b4]">
+              <WhatsAppIcon className="size-[18px]" />
+              მოგვწერე
+            </button>
           </div>
           <MobileMenu
-            links={[...nav, { href: '#booking', label: 'ჯავშანი' }]}
+            links={nav}
             top={<Logo />}
             buttonClassName="bg-[#eef4fb] text-[#0a1d37]"
             panelClassName="bg-white text-[#0a1d37]"
@@ -207,9 +207,10 @@ export default function SkiClubDemo() {
                   ყოველდღე 10:00–22:00
                 </p>
                 <OpenNow hours={hours} className="mt-1.5 pl-6 text-[13.5px] text-[#4b5d73]" />
-                <a href="#booking" className="mt-4 flex h-13 w-full items-center justify-center rounded-full bg-[#1f63d1] text-[15.5px] font-semibold text-white">
-                  გაკვეთილის დაჯავშნა
-                </a>
+                <button type="button" data-demo-action="whatsapp" className="mt-4 flex h-13 w-full items-center justify-center gap-2 rounded-full bg-[#1f63d1] text-[15.5px] font-semibold text-white">
+                  <WhatsAppIcon className="size-5" />
+                  მოგვწერე WhatsApp-ზე
+                </button>
               </div>
             }
           />
@@ -232,13 +233,13 @@ export default function SkiClubDemo() {
                 თხილამურისა და სნოუბორდის სკოლა თბილისში, მოძრავ ტრასაზე. ინსტრუქტორი გვერდით გიდგას, ტრასა შენს დონეზეა აწყობილი — და გუდაურში უკვე იცი, რას აკეთებ.
               </p>
               <div className="fade-up mt-8 grid gap-3 sm:flex" style={delay(180)}>
-                <a href="#booking" className={`${btnPrimary} group`}>
-                  გაკვეთილის დაჯავშნა
-                  <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-                </a>
-                <button type="button" data-demo-action="whatsapp" className={btnSecondary}>
-                  <WhatsAppIcon className="size-5 text-[#1f9d55]" />
-                  მოგვწერე
+                <button type="button" data-demo-action="whatsapp" className={btnPrimary}>
+                  <WhatsAppIcon className="size-5" />
+                  მოგვწერე WhatsApp-ზე
+                </button>
+                <button type="button" data-demo-action="call" className={btnSecondary}>
+                  <Phone className="size-[18px] text-[#1f63d1]" aria-hidden="true" />
+                  დაგვირეკე
                 </button>
               </div>
               <dl className="fade-up mt-9 grid max-w-lg grid-cols-3 gap-4 border-t border-[#0a1d37]/[0.08] pt-6" style={delay(260)}>
@@ -342,32 +343,6 @@ export default function SkiClubDemo() {
           </div>
         </section>
 
-        {/* ---------- Booking ---------- */}
-        <section id="booking" className="bg-[linear-gradient(180deg,#e6f0fb,#f7fafd)]">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14 lg:px-8">
-            <div>
-              <Heading kicker="ონლაინ ჯავშანი" title="დაჯავშნე გაკვეთილი">
-                აირჩიე დღე და საათი — დაგირეკავთ და დაგიდასტურებთ.
-              </Heading>
-              <ul data-reveal className="mt-8 grid gap-4 text-[15.5px] text-[#33465d]" style={delay(80)}>
-                {['აღჭურვილობა ადგილზეა, მოდი სპორტული ტანსაცმლით', 'მოდი 10 წუთით ადრე, რომ ბოტები მოირგო', 'გადახდა ადგილზე: ბარათით ან ნაღდით'].map((t) => (
-                  <li key={t} className="flex gap-3">
-                    <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-[#1f63d1] text-white">
-                      <svg viewBox="0 0 12 12" className="size-3" aria-hidden="true">
-                        <path d="m2.5 6.2 2.3 2.3 4.7-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                      </svg>
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div data-reveal className="min-w-0" style={delay(120)}>
-              <Booking phone={biz.phone} />
-            </div>
-          </div>
-        </section>
-
         {/* ---------- Ski service ---------- */}
         <section id="service" className="mx-auto max-w-6xl px-5 py-20 sm:py-24 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14">
@@ -415,7 +390,7 @@ export default function SkiClubDemo() {
                 ))}
               </ul>
               <button type="button" data-demo-action="service" className={`${btnPrimary} mt-8`}>
-                სერვისის დაჯავშნა
+                სერვისზე მოგვწერე
               </button>
             </div>
           </div>

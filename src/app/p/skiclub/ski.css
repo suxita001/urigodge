@@ -11,7 +11,7 @@ html:has(.demo-ski) {
   --fade: 0.9s;
 }
 
-/* A fieldset is as wide as its content by default; the day picker scrolls instead of pushing the page wider. */
+/* A fieldset is as wide as its content by default; keep the choice pills from pushing the page wider on phones. */
 .demo-ski fieldset {
   min-inline-size: 0;
 }

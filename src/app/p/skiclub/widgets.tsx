@@ -1,7 +1,6 @@
 'use client'
 
-import { useEffect, useId, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
-import { Minus, Plus } from 'lucide-react'
+import { useId, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { WhatsAppIcon } from '@/components/icons'
 import { lesson } from './data'
 
@@ -318,217 +317,23 @@ export function Planner() {
               საუკეთესო ფასი: <span className="font-semibold text-white">„{pack.label}“ პაკეტი, −{pack.off}%</span>
             </p>
           ) : null}
-          <a
-            href="#booking"
-            onClick={() => window.dispatchEvent(new CustomEvent('ski:sport', { detail: sport }))}
-            className="flex min-h-12 items-center justify-center rounded-full bg-white px-5 py-2 text-center text-[15px] font-semibold text-[#0a1d37] transition hover:bg-[#e2f0ff]"
+          <button
+            type="button"
+            data-demo-action="whatsapp"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 py-2 text-center text-[15px] font-semibold text-[#0a1d37] transition hover:bg-[#e2f0ff]"
           >
-            დაჯავშნე გაკვეთილი
-          </a>
+            <WhatsAppIcon className="size-5 shrink-0 text-[#1f9d55]" />
+            <span className="whitespace-nowrap">
+              მოგვწერე<span className="max-[400px]:hidden"> WhatsApp-ზე</span>
+            </span>
+          </button>
         </div>
       </div>
     </div>
   )
 }
 
-/* ---------- 4. Booking: sport, day, time ---------- */
-
-const weekday = ['კვი', 'ორშ', 'სამ', 'ოთხ', 'ხუთ', 'პარ', 'შაბ']
-const hoursList = Array.from({ length: 12 }, (_, i) => 10 + i) // 10:00 … 21:00, open till 22:00
-
-/** Tbilisi "now", whatever the visitor's own time zone. */
-function tbilisi() {
-  const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Tbilisi', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(new Date())
-  const g = (t: string) => Number(p.find((x) => x.type === t)?.value)
-  return { y: g('year'), m: g('month'), d: g('day'), h: g('hour') }
-}
-
-/** The same few slots look taken for a given day, so the grid feels real but never changes on reload. */
-function taken(day: string, h: number) {
-  let x = 0
-  for (const c of `${day}-${h}`) x = (x * 31 + c.charCodeAt(0)) % 1000
-  return x % 10 < 3
-}
-
-export function Booking({ phone }: { phone: string }) {
-  const [days, setDays] = useState<{ key: string; top: string; bottom: string }[]>([])
-  const [nowHour, setNowHour] = useState(0)
-  const [sport, setSport] = useState<Sport>('ski')
-  const [who, setWho] = useState<'adult' | 'kid'>('adult')
-  const [day, setDay] = useState(0)
-  const [hour, setHour] = useState<number | null>(null)
-  const [people, setPeople] = useState(1)
-
-  useEffect(() => {
-    const t = tbilisi()
-    setNowHour(t.h)
-    const base = Date.UTC(t.y, t.m - 1, t.d)
-    setDays(
-      Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(base + i * 864e5)
-        return {
-          key: d.toISOString().slice(0, 10),
-          top: i === 0 ? 'დღეს' : i === 1 ? 'ხვალ' : weekday[d.getUTCDay()],
-          bottom: `${d.getUTCDate()}`,
-        }
-      }),
-    )
-    const onSport = (e: Event) => setSport((e as CustomEvent<Sport>).detail)
-    window.addEventListener('ski:sport', onSport)
-    return () => window.removeEventListener('ski:sport', onSport)
-  }, [])
-
-  const slots = useMemo(() => {
-    const key = days[day]?.key ?? ''
-    return hoursList.map((h) => ({ h, off: !key || taken(key, h) || (day === 0 && h <= nowHour) }))
-  }, [days, day, nowHour])
-
-  // If the chosen time is gone on the new day, clear it.
-  useEffect(() => {
-    if (hour !== null && slots.find((s) => s.h === hour)?.off) setHour(null)
-  }, [slots, hour])
-
-  const price = (who === 'kid' ? 45 : 50) * people
-  const sportName = sport === 'ski' ? 'თხილამური' : 'სნოუბორდი'
-  const summary = hour !== null && days[day] ? `${sportName} · ${days[day].top === 'დღეს' || days[day].top === 'ხვალ' ? days[day].top : `${days[day].top} ${days[day].bottom}`}, ${hour}:00` : null
-
-  const field =
-    'h-12 w-full rounded-xl border border-[#d3deeb] bg-white px-4 text-[16px] text-[#0a1d37] outline-none transition placeholder:text-[#8a99ab] focus:border-[#1f63d1] focus:ring-4 focus:ring-[#1f63d1]/15'
-
-  return (
-    <form data-demo-form className="grid gap-7 rounded-[1.75rem] bg-white p-5 ring-1 ring-[#0a1d37]/[0.08] sm:p-8">
-      <div className="grid gap-5 sm:grid-cols-2">
-        <fieldset>
-          <legend className="mb-3 text-[14px] font-semibold text-[#55667b]">რა გინდა ისწავლო?</legend>
-          <Choice
-            label="სპორტი"
-            value={sport}
-            onChange={setSport}
-            size="sm"
-            options={[
-              { id: 'ski', label: 'თხილამური' },
-              { id: 'board', label: 'სნოუბორდი' },
-            ]}
-          />
-        </fieldset>
-        <fieldset>
-          <legend className="mb-3 text-[14px] font-semibold text-[#55667b]">ვისთვის?</legend>
-          <Choice
-            label="ვისთვის"
-            value={who}
-            onChange={setWho}
-            size="sm"
-            options={[
-              { id: 'adult', label: 'ზრდასრული' },
-              { id: 'kid', label: 'ბავშვი (4–12)' },
-            ]}
-          />
-        </fieldset>
-      </div>
-
-      <fieldset>
-        <legend className="mb-3 text-[14px] font-semibold text-[#55667b]">დღე</legend>
-        <div className="no-scrollbar -mx-5 flex gap-2 overflow-x-auto px-5 sm:mx-0 sm:grid sm:grid-cols-7 sm:px-0">
-          {(days.length ? days : Array.from({ length: 7 }, (_, i) => ({ key: `s${i}`, top: '·', bottom: '' }))).map((d, i) => {
-            const on = i === day
-            return (
-              <button
-                key={d.key}
-                type="button"
-                aria-pressed={on}
-                onClick={() => setDay(i)}
-                className={`flex h-16 min-w-[4.25rem] shrink-0 flex-col items-center justify-center rounded-2xl border text-[13px] font-medium transition ${
-                  on ? 'border-[#1f63d1] bg-[#1f63d1] text-white' : 'border-[#d3deeb] bg-white text-[#55667b] hover:border-[#1f63d1]/60'
-                }`}
-              >
-                {d.top}
-                <span className={`text-[19px] leading-tight font-bold ${on ? 'text-white' : 'text-[#0a1d37]'}`}>{d.bottom}</span>
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend className="mb-3 flex w-full items-center justify-between text-[14px] font-semibold text-[#55667b]">
-          საათი
-          <span className="flex items-center gap-1.5 font-normal">
-            <span className="size-2 rounded-full bg-[#d3deeb]" aria-hidden="true" /> დაკავებულია
-          </span>
-        </legend>
-        <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
-          {slots.map((s) => {
-            const on = s.h === hour
-            return (
-              <button
-                key={s.h}
-                type="button"
-                disabled={s.off}
-                aria-pressed={on}
-                onClick={() => setHour(s.h)}
-                className={`h-11 rounded-xl border text-[15px] font-semibold tabular-nums transition ${
-                  s.off
-                    ? 'cursor-not-allowed border-transparent bg-[#f1f5fa] text-[#a7b4c4] line-through decoration-1'
-                    : on
-                      ? 'border-[#1f63d1] bg-[#1f63d1] text-white'
-                      : 'border-[#d3deeb] bg-white text-[#0a1d37] hover:border-[#1f63d1]/60'
-                }`}
-              >
-                {s.h}:00
-              </button>
-            )
-          })}
-        </div>
-      </fieldset>
-
-      <div className="grid gap-4 sm:grid-cols-[1fr_1fr_auto]">
-        <label className="grid gap-1.5 text-[14px] font-semibold">
-          სახელი
-          <input name="name" autoComplete="name" required placeholder="მაგ. ნინო" className={field} />
-        </label>
-        <label className="grid gap-1.5 text-[14px] font-semibold">
-          ტელეფონი
-          <input name="phone" type="tel" inputMode="tel" autoComplete="tel" required placeholder="5XX XX XX XX" className={field} />
-        </label>
-        <div className="grid gap-1.5 text-[14px] font-semibold">
-          <span id="people-label">რამდენი ხართ</span>
-          <div className="flex h-12 items-center gap-1 rounded-xl border border-[#d3deeb] px-1" role="group" aria-labelledby="people-label">
-            <button type="button" aria-label="ნაკლები" onClick={() => setPeople((p) => Math.max(1, p - 1))} className="grid size-10 place-items-center rounded-lg transition hover:bg-[#eef4fb]">
-              <Minus className="size-4" aria-hidden="true" />
-            </button>
-            <span className="w-8 text-center text-[17px] font-bold tabular-nums" aria-live="polite">
-              {people}
-            </span>
-            <button type="button" aria-label="მეტი" onClick={() => setPeople((p) => Math.min(4, p + 1))} className="grid size-10 place-items-center rounded-lg transition hover:bg-[#eef4fb]">
-              <Plus className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-4 border-t border-[#e3eaf3] pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[15px] text-[#55667b]" aria-live="polite">
-          {summary ? (
-            <>
-              <span className="font-semibold text-[#0a1d37]">{summary}</span> · {lesson.minutes} წთ ·{' '}
-              <span className="font-semibold text-[#0a1d37]">{price} ₾</span>
-            </>
-          ) : (
-            'აირჩიე დღე და საათი'
-          )}
-        </p>
-        <button type="submit" className="inline-flex h-13 items-center justify-center rounded-full bg-[#1f63d1] px-8 text-[16px] font-semibold text-white transition hover:bg-[#1a55b4] active:scale-[0.99]">
-          დაჯავშნა
-        </button>
-      </div>
-      <p className="-mt-3 text-[13px] text-[#55667b]">
-        ჯავშანს 15 წუთში დაგიდასტურებთ ზარით ან WhatsApp-ით. გადახდა ადგილზე. კითხვა გაქვს? {phone}
-      </p>
-    </form>
-  )
-}
-
-/* ---------- 5. Gift certificate: pick, name it, see it ---------- */
+/* ---------- 4. Gift certificate: pick, name it, see it ---------- */
 
 const gifts = [
   { id: 'l1', label: '1 გაკვეთილი', title: '1 გაკვეთილი', value: '50 ₾', note: '30 წუთი ინსტრუქტორთან' },
