@@ -1,5 +1,5 @@
 import { Phone } from 'lucide-react'
-import { asset, site } from '@/config/site'
+import { asset, site, whatsappLink } from '@/config/site'
 import { WhatsAppIcon } from '../icons'
 
 /** Thin strip on top of every demo: says it is a demo and links back to the main site. */
@@ -21,6 +21,39 @@ export function DemoBar() {
         </span>
       </span>
     </a>
+  )
+}
+
+/**
+ * Strip on top of a personal demo (urigod.ge/p/…): says whom it was made for, the price,
+ * and a button that writes to us that the owner likes it.
+ */
+export function PersonalBar({ name, price, time }: { name: string; price: number; time: string }) {
+  return (
+    <div
+      data-demo-bar
+      className="relative z-[60] flex min-h-10 items-center justify-center gap-x-3 gap-y-1 bg-[#0d0d0d] px-4 py-2 font-sans text-[12.5px] leading-snug text-white/70"
+    >
+      <span className="flex min-w-0 items-center gap-2">
+        <span className="size-1.5 shrink-0 rounded-full bg-[#ff5a1f]" aria-hidden="true" />
+        <span className="text-balance">
+          <span className="font-semibold text-white">{name}</span> — თქვენი საიტის დემო
+          <span className="hidden sm:inline">
+            {' '}
+            <span className="text-white/30">·</span> {price}₾, მზად იქნება {time}
+          </span>
+        </span>
+      </span>
+      <a
+        href={whatsappLink(undefined, `გამარჯობა! ${name}-ის საიტის დემო ვნახე და მომწონს`)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full bg-[#ff5a1f] px-3 text-[12.5px] font-semibold text-[#111] transition hover:brightness-110"
+      >
+        მომწონს
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
   )
 }
 

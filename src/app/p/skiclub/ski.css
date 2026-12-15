@@ -1,0 +1,138 @@
+/* Ski Club Georgia (personal demo): only what Tailwind classes can't say neatly. Scoped to .demo-ski. */
+
+html:has(.demo-ski) {
+  background: #f7fafd;
+  color-scheme: light;
+  scroll-padding-top: 5rem;
+}
+
+.demo-ski {
+  --ring: #1f63d1;
+  --fade: 0.9s;
+}
+
+/* A fieldset is as wide as its content by default; the day picker scrolls instead of pushing the page wider. */
+.demo-ski fieldset {
+  min-inline-size: 0;
+}
+
+/* Their own look: tall, narrow capitals (Georgian mtavruli), as on the club's cover */
+.ski-display {
+  font-weight: 800;
+  font-stretch: 62.5%;
+  font-variation-settings: 'wdth' 62.5;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+}
+
+/* Calm, quick reveal */
+.js .demo-ski [data-reveal] {
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+.ski-header {
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+html[data-scrolled] .ski-header {
+  background-color: rgb(255 255 255 / 0.96);
+  box-shadow: 0 6px 24px -14px rgb(10 29 55 / 0.35);
+}
+
+/* The moving slope: stripes run up the hill, the skier stays put */
+.ski-belt {
+  background-image: repeating-linear-gradient(90deg, #12294a 0 22px, #2f5384 22px 28px);
+  background-size: 28px 100%;
+  animation: ski-belt var(--belt, 0.35s) linear infinite;
+  box-shadow: 0 10px 24px -10px rgb(10 29 55 / 0.6);
+}
+@keyframes ski-belt {
+  to {
+    background-position: -28px 0;
+  }
+}
+.ski-bob {
+  animation: ski-bob 1.4s ease-in-out infinite;
+}
+@keyframes ski-bob {
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+/* A number or a title that changes: slides in softly */
+.ski-pop {
+  animation: ski-pop 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes ski-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.ski-range {
+  accent-color: #1f63d1;
+  height: 1.5rem;
+  cursor: pointer;
+}
+
+/* Gift certificate: night-blue card with slow snow */
+.ski-cert {
+  background:
+    radial-gradient(circle at 88% 12%, rgb(125 211 252 / 0.35), transparent 45%),
+    radial-gradient(circle at 8% 110%, rgb(31 99 209 / 0.6), transparent 55%),
+    linear-gradient(135deg, #123563, #0a1d37 60%, #07152a);
+}
+/* Snow: three layers of flakes with sizes that don't line up, so they read as snow, not a grid.
+   Each layer moves a whole number of its own tiles per loop, so the loop has no jump. */
+.ski-cert::before,
+.ski-snow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.75) 1.2px, transparent 2px),
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.45) 1px, transparent 1.7px),
+    radial-gradient(circle at 40% 80%, rgb(255 255 255 / 0.3) 1.6px, transparent 2.4px);
+  background-size:
+    97px 89px,
+    61px 73px,
+    149px 131px;
+  opacity: 0.6;
+  animation: ski-snow 22s linear infinite;
+}
+@keyframes ski-snow {
+  to {
+    background-position:
+      97px 267px,
+      -61px 292px,
+      149px 262px;
+  }
+}
+
+/* Photo cards: a small zoom on hover, only where there is a mouse */
+.ski-shot img {
+  transition: transform 1s cubic-bezier(0.2, 0.65, 0.2, 1);
+}
+@media (hover: hover) {
+  .ski-shot:hover img {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ski-belt,
+  .ski-bob,
+  .ski-pop,
+  .ski-cert::before,
+  .ski-snow::before {
+    animation: none;
+  }
+}

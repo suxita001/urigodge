@@ -4,7 +4,7 @@ import { asset, site } from '@/config/site'
 import { Laptop, Phone } from '../mockups'
 import { buttonStyles, Container, delay, WhatsAppButton } from '../ui'
 
-const promises = ['წინასწარი გადახდის გარეშე', 'ჰოსტინგი 1 წელი უფასოდ', 'ტელეფონზე მორგებული']
+const promises = ['წინასწარი გადახდის გარეშე', 'დომეინი და ჰოსტინგი შედის', 'ტელეფონზე მორგებული']
 
 const [basic, pro] = site.pricing.sites
 

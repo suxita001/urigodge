@@ -19,7 +19,7 @@ const messages = {
   },
 } as const
 
-type Kind = keyof typeof messages
+type Note = { title: string; text: string }
 
 /**
  * Everything a demo needs in the browser:
@@ -27,13 +27,29 @@ type Kind = keyof typeof messages
  *   ("this is a demo, on your site this button calls you") with a link to order a site like this one;
  * - adds data-scrolled to <html> once the page is scrolled, so headers can turn solid.
  */
-export function DemoRuntime({ demo }: { demo: string }) {
+export function DemoRuntime({
+  demo,
+  notes,
+  cta = 'მინდა ასეთი საიტი',
+  ctaMessage,
+  ctaNote,
+}: {
+  demo: string
+  /** A personal demo's own notes (they talk to the owner: "your number"), and extra kinds such as "gift". */
+  notes?: Record<string, Note>
+  cta?: string
+  ctaMessage?: string
+  /** Small line under the button, e.g. the price. */
+  ctaNote?: string
+}) {
   const ref = useRef<HTMLDialogElement>(null)
-  const [kind, setKind] = useState<Kind>('call')
+  const [kind, setKind] = useState('call')
+  const all: Record<string, Note> = { ...messages, ...notes }
 
   useEffect(() => {
+    const kinds = { ...messages, ...notes }
     const open = (k: string | null) => {
-      setKind(k && k in messages ? (k as Kind) : 'book')
+      setKind(k && k in kinds ? k : 'book')
       ref.current?.showModal()
     }
     const onClick = (e: MouseEvent) => {
@@ -65,9 +81,9 @@ export function DemoRuntime({ demo }: { demo: string }) {
       window.removeEventListener('scroll', onScroll)
       root.removeAttribute('data-scrolled')
     }
-  }, [])
+  }, [notes])
 
-  const m = messages[kind]
+  const m = all[kind] ?? all.book
   return (
     <dialog
       ref={ref}
@@ -87,14 +103,15 @@ export function DemoRuntime({ demo }: { demo: string }) {
         </h2>
         <p className="mt-2 text-[15px] leading-relaxed text-[#5c5a56]">{m.text}</p>
         <a
-          href={whatsappLink(undefined, `გამარჯობა! დემო „${demo}“ ვნახე და მსგავსი საიტი მაინტერესებს`)}
+          href={whatsappLink(undefined, ctaMessage ?? `გამარჯობა! დემო „${demo}“ ვნახე და მსგავსი საიტი მაინტერესებს`)}
           target="_blank"
           rel="noopener noreferrer"
           className="mt-6 flex h-12 w-full items-center justify-center gap-2.5 rounded-full bg-[#ff5a1f] text-[15px] font-semibold text-[#111] transition hover:brightness-105"
         >
           <WhatsAppIcon className="size-5" />
-          მინდა ასეთი საიტი
+          {cta}
         </a>
+        {ctaNote ? <p className="mt-2.5 text-center text-[13px] text-[#5c5a56]">{ctaNote}</p> : null}
         <button
           type="button"
           onClick={() => ref.current?.close()}
