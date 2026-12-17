@@ -1,82 +1,112 @@
-import { site, whatsappLink } from '@/config/site'
-import { nav } from './Header'
-import { LogoMark, WhatsAppIcon } from './icons'
-import { Container } from './ui'
+import Link from 'next/link'
+import { Mail } from 'lucide-react'
+import { Logo } from './Logo'
+import { FacebookIcon, InstagramIcon, TiktokIcon, WhatsappIcon } from './icons'
+import { site, whatsappLink } from '@/lib/site'
+
+const columns = [
+  {
+    title: 'აღმოაჩინე',
+    links: [
+      ['/restaurants', 'რესტორნები'],
+      ['/categories', 'კატეგორიები'],
+      ['/offers', 'შეთავაზებები'],
+      ['/blog', 'ბლოგი'],
+      ['/favorites', 'რჩეულები'],
+    ],
+  },
+  {
+    title: 'რესტორნებისთვის',
+    links: [
+      ['/for-restaurants', 'რესტორნის დამატება'],
+      ['/for-restaurants#how', 'როგორ მუშაობს'],
+      ['/admin', 'მართვის პანელი'],
+    ],
+  },
+  {
+    title: 'Urigod',
+    links: [
+      ['/about', 'ჩვენ შესახებ'],
+      ['/about#contact', 'კონტაქტი'],
+      ['/terms', 'წესები და პირობები'],
+      ['/privacy', 'კონფიდენციალურობა'],
+    ],
+  },
+]
 
 export function Footer() {
-  const c = site.contacts
-  const contacts = [{ icon: WhatsAppIcon, label: c.whatsappLabel, href: whatsappLink(), external: true }]
+  const socials = [
+    { href: site.social.instagram, label: 'Instagram', Icon: InstagramIcon },
+    { href: site.social.facebook, label: 'Facebook', Icon: FacebookIcon },
+    { href: site.social.tiktok, label: 'TikTok', Icon: TiktokIcon },
+  ].filter((s) => s.href)
 
   return (
-    <footer className="border-t border-line">
-      <Container className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr]">
-        <div>
-          <a href="#top" className="inline-flex items-center gap-2.5 text-base font-bold">
-            <LogoMark className="size-9" />
-            {site.name}
-          </a>
-          <p className="mt-4 max-w-xs text-sm text-muted">{site.slogan}</p>
-          <p className="mt-2 max-w-xs text-sm text-muted">{site.tagline}.</p>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold">კონტაქტი</h2>
-          <ul className="mt-3 space-y-1 text-sm">
-            {contacts.map(({ icon: Icon, label, href, external }) => (
-              <li key={label}>
-                {href ? (
-                  <a
-                    href={href}
-                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                    className="inline-flex min-h-8 items-center gap-3 text-muted transition-colors hover:text-fg"
-                  >
-                    <Icon className="size-[18px] shrink-0" aria-hidden="true" />
-                    {label}
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center gap-3 text-muted">
-                    <Icon className="size-[18px] shrink-0" aria-hidden="true" />
-                    {label}
-                  </span>
-                )}
-              </li>
-            ))}
+    <footer className="mt-20 border-t border-line bg-surface">
+      <div className="container-x grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-14">
+        <div className="max-w-sm">
+          <Logo />
+          <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">თბილისის რესტორნები, კაფეები და ბარები ერთ ადგილას: მენიუები ფასებით, სამუშაო საათები, შეთავაზებები და მაგიდის დაჯავშნა.</p>
+          <ul className="mt-5 space-y-2 text-[0.9375rem]">
+            <li>
+              <a href={`mailto:${site.email}`} className="inline-flex items-center gap-2 text-ink-2 hover:text-accent">
+                <Mail className="size-[18px]" aria-hidden="true" />
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a href={whatsappLink('გამარჯობა!')} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-ink-2 hover:text-accent">
+                <WhatsappIcon className="size-[18px]" />
+                {site.whatsappLabel}
+              </a>
+            </li>
           </ul>
-        </div>
-
-        <div>
-          <h2 className="text-sm font-semibold">გვერდზე</h2>
-          <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 text-sm sm:grid-cols-1">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <a href={item.href} className="inline-flex min-h-8 items-center text-muted transition-colors hover:text-fg">
-                  {item.label}
+          {socials.length ? (
+            <div className="mt-5 flex gap-2">
+              {socials.map(({ href, label, Icon }) => (
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className="grid size-10 place-items-center rounded-full border border-line text-ink-2 hover:border-ink hover:text-ink">
+                  <Icon className="size-[18px]" />
                 </a>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </div>
+          ) : null}
         </div>
-      </Container>
-      <Container className="border-t border-line py-6 text-xs text-muted">
-        <p>
-          © {new Date().getFullYear()} {site.name}
-        </p>
-      </Container>
+        {columns.map((c) => (
+          <nav key={c.title} aria-label={c.title}>
+            <h2 className="text-sm font-bold">{c.title}</h2>
+            <ul className="mt-4 space-y-2.5 text-[0.9375rem]">
+              {c.links.map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="text-muted transition hover:text-ink">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+      <div className="border-t border-line">
+        <div className="container-x flex flex-col gap-2 py-5 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Urigod.ge · თბილისი</p>
+          <p>ფასები და სამუშაო საათები ადგილზე შეიძლება განსხვავდებოდეს.</p>
+        </div>
+      </div>
     </footer>
   )
 }
 
-export function WhatsAppFloat() {
+export function DemoBar() {
   return (
-    <a
-      href={whatsappLink()}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="მოგვწერე WhatsApp-ზე"
-      title="მოგვწერე WhatsApp-ზე"
-      className="pulse-ring fixed right-4 bottom-4 z-50 isolate grid size-14 place-items-center rounded-full bg-wa text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.75)] transition duration-300 hover:scale-110 sm:right-6 sm:bottom-6 sm:size-16"
-    >
-      <WhatsAppIcon className="size-7 sm:size-8" />
-    </a>
+    <div className="bg-night text-[0.8125rem] text-white/85">
+      <div className="container-x flex min-h-9 items-center justify-center gap-2 py-1.5 text-center">
+        <span>
+          საიტზე ჯერ სადემონსტრაციო რესტორნებიცაა — ისინი <span className="font-semibold text-white">„დემო“</span> ნიშნით არის მონიშნული.
+        </span>
+        <Link href="/about#demo" className="shrink-0 font-semibold text-white underline underline-offset-2 hover:no-underline">
+          დაწვრილებით
+        </Link>
+      </div>
+    </div>
   )
 }
