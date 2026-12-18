@@ -34,7 +34,7 @@ function UserEditor({ u, restaurants, onSaved }: { u: UserRow; restaurants: { id
   }
 
   return (
-    <div className="mt-3 grid gap-3 border-t border-line pt-3 md:grid-cols-[14rem_10rem_1fr_auto] md:items-start">
+    <div className="mt-3 grid grid-cols-1 gap-3 border-t border-line pt-3 md:grid-cols-[14rem_10rem_1fr_auto] md:items-start">
       <select className="field h-10" value={role} onChange={(e) => setRole(e.target.value as Role)} aria-label="როლი">
         {(['user', 'restaurant_manager', 'admin'] as const).map((r) => (
           <option key={r} value={r}>

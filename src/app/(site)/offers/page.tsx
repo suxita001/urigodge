@@ -24,7 +24,7 @@ export default async function OffersPage() {
       <PageIntro title="შეთავაზებები" text="ფასდაკლებები, ბიზნეს-ლანჩები და სპეციალური საღამოები თბილისის რესტორნებში." />
       <div className="container-x">
         {offers.length ? (
-          <ul className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
             {offers.map((o) => (
               <li key={`${o.venue.slug}-${o.id}`}>
                 <Link href={`${venuePath(o.venue.slug)}#offers`} className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface shadow-card transition-shadow hover:shadow-lift">

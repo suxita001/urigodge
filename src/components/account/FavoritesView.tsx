@@ -36,7 +36,7 @@ export function FavoritesView({ venues, now: serverNow }: { venues: VenueSummary
 
   if (!ready) {
     return (
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true" aria-label="იტვირთება">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-busy="true" aria-label="იტვირთება">
         {Array.from({ length: 4 }, (_, i) => (
           <li key={i} className="skeleton aspect-[4/4.6] rounded-2xl" />
         ))}
@@ -61,7 +61,7 @@ export function FavoritesView({ venues, now: serverNow }: { venues: VenueSummary
 
   return (
     <>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {list.map((v) => (
           <li key={v.slug}>
             <VenueCard venue={v} now={now} />

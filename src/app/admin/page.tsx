@@ -17,7 +17,7 @@ export default function AdminHome() {
       <h1 className="text-2xl font-extrabold sm:text-3xl">გამარჯობა, {profile.name}</h1>
       <p className="mt-1 text-muted">{isAdmin ? 'აქ მართავ რესტორნებს, ჯავშნებს და წვდომებს.' : 'აქ მართავ შენი რესტორნის გვერდს და ჯავშნებს.'}</p>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {[
           { Icon: Store, label: isAdmin ? 'რესტორანი' : 'ჩემი რესტორანი', value: list ? list.length : '…', hint: isAdmin ? `${published} გამოქვეყნებული` : '' },
           { Icon: CalendarCheck, label: 'ონლაინ ჯავშანი ჩართულია', value: list ? bookable : '…', hint: 'რესტორნის პარამეტრებში' },

@@ -232,7 +232,7 @@ export function ReservationPanel({ restaurantId, restaurantName, hours, booking,
         {fieldErrors.time ? <p className="mt-1.5 text-sm text-accent">{fieldErrors.time}</p> : null}
       </fieldset>
 
-      <div className="grid gap-3">
+      <div className="grid grid-cols-1 gap-3">
         <div>
           <label className="label" htmlFor="res-name">
             სახელი

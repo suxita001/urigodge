@@ -112,7 +112,7 @@ export default async function VenuePage({ params }: Props) {
           <Gallery photos={photos} name={v.name} />
         </div>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_23.5rem] xl:gap-14">
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_23.5rem] xl:gap-14">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-sm">
               <span className="font-semibold text-accent">{categories[v.category]}</span>
@@ -153,13 +153,13 @@ export default async function VenuePage({ params }: Props) {
               ) : null}
             </div>
 
-            <nav className="mt-8 flex gap-6 border-b border-line text-[0.9375rem] font-semibold" aria-label="გვერდის ნაწილები">
+            <nav className="scroller mt-8 flex gap-6 overflow-x-auto border-b border-line text-[0.9375rem] font-semibold" aria-label="გვერდის ნაწილები">
               {[
                 ['#menu', 'მენიუ'],
                 ...(v.offers.length ? [['#offers', 'შეთავაზებები']] : []),
                 ['#about', 'ინფორმაცია'],
               ].map(([href, label]) => (
-                <a key={href} href={href} className="-mb-px border-b-2 border-transparent pb-3 text-ink-2 hover:border-ink hover:text-ink">
+                <a key={href} href={href} className="shrink-0 border-b-2 border-transparent pb-3 whitespace-nowrap text-ink-2 hover:border-ink hover:text-ink">
                   {label}
                 </a>
               ))}
@@ -181,7 +181,7 @@ export default async function VenuePage({ params }: Props) {
                 <h2 id="offers-h" className="text-[1.375rem] font-extrabold">
                   შეთავაზებები
                 </h2>
-                <ul className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <ul className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   {v.offers.map((o) => (
                     <li key={o.id} className="flex gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-4">
                       {o.image ? (
@@ -340,7 +340,7 @@ export default async function VenuePage({ params }: Props) {
         {similar.length ? (
           <section className="mt-16" aria-labelledby="similar">
             <SectionHeader id="similar" title="შეიძლება მოგეწონოს" href="/restaurants" />
-            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {similar.map((s) => (
                 <li key={s.slug}>
                   <VenueCard venue={s} now={now} />
@@ -355,7 +355,7 @@ export default async function VenuePage({ params }: Props) {
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <div className="min-w-0 flex-1">
             <p className="truncate font-bold">{v.name}</p>
-            <OpenStatus hours={v.hours} initial={openState(v.hours, now)} className="text-sm" />
+            <OpenStatus hours={v.hours} initial={openState(v.hours, now)} className="max-w-full text-sm" />
           </div>
           {bookable ? (
             <a href="#reserve" className="btn btn-primary">

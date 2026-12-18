@@ -35,7 +35,7 @@ export default async function CategoriesPage() {
         <h2 id="cuisine-h" className="sr-only">
           სამზარეულო
         </h2>
-        <ul className="grid gap-4 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
+        <ul className="grid grid-cols-1 gap-4 xs:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
           {groups.map((c) => (
             <li key={c.id}>
               <Link href={`/restaurants?cat=${c.id}`} className="group relative isolate flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-night p-5 text-white">
@@ -56,7 +56,7 @@ export default async function CategoriesPage() {
         <h2 id="districts-h" className="text-[1.5rem] font-extrabold sm:text-[1.75rem]">
           რაიონების მიხედვით
         </h2>
-        <ul className="mt-5 grid gap-3 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-5 grid grid-cols-1 gap-3 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {districts.map(([d, n]) => (
             <li key={d}>
               <Link href={`/restaurants?district=${d}`} className="flex items-center gap-3 rounded-[var(--radius-card)] border border-line bg-surface p-4 transition hover:border-ink/25 hover:shadow-card">

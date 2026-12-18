@@ -43,7 +43,7 @@ export function Footer() {
 
   return (
     <footer className="mt-20 border-t border-line bg-surface">
-      <div className="container-x grid gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-14">
+      <div className="container-x grid grid-cols-1 gap-10 py-12 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-14">
         <div className="max-w-sm">
           <Logo />
           <p className="mt-4 text-[0.9375rem] leading-relaxed text-muted">თბილისის რესტორნები, კაფეები და ბარები ერთ ადგილას: მენიუები ფასებით, სამუშაო საათები, შეთავაზებები და მაგიდის დაჯავშნა.</p>

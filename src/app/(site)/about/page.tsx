@@ -38,7 +38,7 @@ export default function AboutPage() {
         </h2>
         <p>კითხვა, შენიშვნა ან თანამშრომლობის იდეა გაქვს? მოგვწერე.</p>
       </div>
-      <div className="container-x mt-6 grid max-w-3xl gap-3 sm:grid-cols-2">
+      <div className="container-x mt-6 grid grid-cols-1 max-w-3xl gap-3 sm:grid-cols-2">
         <a href={`mailto:${site.email}`} className="flex items-center gap-4 rounded-[var(--radius-card)] border border-line bg-surface p-5 hover:border-ink/25">
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
             <Mail className="size-5" aria-hidden="true" />

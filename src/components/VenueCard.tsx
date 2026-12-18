@@ -72,7 +72,7 @@ export function VenueCard({ venue: v, now, priority, sizes = '(min-width: 1280px
         {hint || !v.district || !cuisine ? (
           <p className="truncate text-sm text-muted">{hint ?? (cuisine || (v.district ? neighborhoods[v.district] : ''))}</p>
         ) : (
-          <p className="flex min-w-0 text-sm text-muted">
+          <p className="grid grid-cols-[minmax(0,auto)_auto] text-sm text-muted">
             <span className="truncate">{cuisine}</span>
             <span className="shrink-0 whitespace-pre"> · {neighborhoods[v.district]}</span>
           </p>

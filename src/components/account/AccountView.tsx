@@ -180,7 +180,7 @@ export function AccountView() {
 
   if (state.status === 'loading') {
     return (
-      <div className="container-x grid gap-6 md:grid-cols-2" aria-busy="true" aria-label="იტვირთება">
+      <div className="container-x grid grid-cols-1 gap-6 md:grid-cols-2" aria-busy="true" aria-label="იტვირთება">
         <div className="skeleton h-72 rounded-2xl" />
         <div className="skeleton h-72 rounded-2xl" />
       </div>
@@ -189,7 +189,7 @@ export function AccountView() {
 
   if (state.status === 'out') {
     return (
-      <div className="container-x grid items-start gap-8 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-14">
+      <div className="container-x grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-14">
         <div className="rounded-[var(--radius-card)] border border-line bg-surface p-5 shadow-card sm:p-7">
           <AuthForm />
         </div>
@@ -275,7 +275,7 @@ export function AccountView() {
         </Link>
       ) : null}
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_22rem]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_22rem]">
         <section id="reservations" className="scroll-mt-24" aria-labelledby="res-h">
           <h2 id="res-h" className="mb-4 text-xl font-extrabold">
             ჩემი ჯავშნები

@@ -62,7 +62,7 @@ export function NearbySection({ venues, districts, now }: { venues: VenueSummary
         </p>
       ) : null}
       {district === 'near' ? <p className="mt-3 text-sm text-muted">მანძილი მიახლოებითია — ზოგ ადგილზე რაიონის ცენტრით ვითვლით.</p> : null}
-      <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {list.map(({ v, km }) => (
           <li key={v.slug}>
             <VenueCard venue={v} now={now} hint={km !== undefined && Number.isFinite(km) ? `~${km < 1 ? km.toFixed(1) : Math.round(km)} კმ · ${v.district ? neighborhoods[v.district] : ''}` : undefined} />

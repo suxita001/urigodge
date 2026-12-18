@@ -89,7 +89,7 @@ export default async function HomePage() {
       </section>
 
       {/* Offer + ranking + owners */}
-      <section className="container-x mt-14 grid gap-5 sm:mt-16 lg:grid-cols-2 xl:grid-cols-[1.25fr_1fr_0.9fr]" aria-label="შეთავაზებები და რეიტინგი">
+      <section className="container-x mt-14 grid grid-cols-1 gap-5 sm:mt-16 lg:grid-cols-2 xl:grid-cols-[1.25fr_1fr_0.9fr]" aria-label="შეთავაზებები და რეიტინგი">
         {featuredOffer ? (
           <Link href={`${venuePath(featuredOffer.venue.slug)}#offers`} className="group relative isolate flex min-h-[20rem] flex-col justify-end overflow-hidden rounded-[var(--radius-card)] bg-night p-6 text-white sm:p-8">
             <Photo src={featuredOffer.image ?? featuredOffer.venue.cover} alt="" widths={[480, 720, 960]} sizes="(min-width: 1024px) 480px, 100vw" className="absolute inset-0 -z-10 size-full transition-transform duration-700 group-hover:scale-[1.03]" />
@@ -215,7 +215,7 @@ export default async function HomePage() {
       {/* Blog */}
       <section className="container-x mt-14 sm:mt-16" aria-labelledby="blog">
         <SectionHeader id="blog" title="ბლოგიდან" text="რჩევები, გზამკვლევები და სიახლეები" href="/blog" linkLabel="ყველა სტატია" />
-        <ul className="grid gap-5 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {posts.map((p) => (
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group block">

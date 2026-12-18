@@ -172,7 +172,7 @@ export function Explorer({ venues, initial, now: serverNow, districts }: Props) 
         </div>
       </div>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-[17rem_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-[17rem_1fr]">
         <aside className="hidden lg:block" aria-label="ფილტრები">
           <div className="sticky top-24 rounded-[var(--radius-card)] border border-line bg-surface p-5">
             <FilterPanel f={f} set={set} districts={districts} />
@@ -204,7 +204,7 @@ export function Explorer({ venues, initial, now: serverNow, districts }: Props) 
           </div>
 
           {results.length ? (
-            <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {results.map((v, i) => {
                 const dishes = f.q.trim() ? matchingDishes(v, f.q) : []
                 return (

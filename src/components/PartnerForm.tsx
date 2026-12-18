@@ -66,7 +66,7 @@ export function PartnerForm() {
       }}
     >
       {field('venue', 'რესტორნის სახელი', { maxLength: 80, autoComplete: 'organization' })}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {field('person', 'შენი სახელი', { maxLength: 80, autoComplete: 'name' })}
         {field('phone', 'ტელეფონი', { type: 'tel', maxLength: 30, autoComplete: 'tel', inputMode: 'tel', placeholder: '5XX XX XX XX' })}
       </div>

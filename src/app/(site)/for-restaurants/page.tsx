@@ -31,12 +31,12 @@ export default function ForRestaurantsPage() {
       <div className="container-x pt-6 sm:pt-8">
         <Breadcrumbs items={[{ href: '/', label: 'მთავარი' }, { label: 'რესტორნის დამატება' }]} />
       </div>
-      <div className="container-x mt-6 grid items-start gap-10 lg:grid-cols-[1fr_28rem] lg:gap-16">
+      <div className="container-x mt-6 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_28rem] lg:gap-16">
         <div>
           <p className="eyebrow">რესტორნებისთვის</p>
           <h1 className="mt-2 text-[2rem] leading-[1.15] font-extrabold tracking-[-0.02em] sm:text-[2.75rem]">დაამატე შენი რესტორანი Urigod-ზე</h1>
           <p className="mt-4 max-w-xl text-lg text-ink-2">სტუმრები აქ ეძებენ, სად ისადილონ: ხედავენ მენიუს, ფასებს, ფოტოებს და ჯავშნიან მაგიდას. მოგვწერე და გვერდს ერთად მოვამზადებთ.</p>
-          <ul className="mt-10 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+          <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-7 sm:grid-cols-2">
             {benefits.map(({ Icon, t, d }) => (
               <li key={t} className="flex gap-4">
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
@@ -54,7 +54,7 @@ export default function ForRestaurantsPage() {
             <h2 id="how-h" className="text-[1.5rem] font-extrabold">
               როგორ მუშაობს
             </h2>
-            <ol className="mt-6 grid gap-4 sm:grid-cols-2">
+            <ol className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
               {steps.map((s, i) => (
                 <li key={s.t} className="rounded-[var(--radius-card)] border border-line bg-surface p-5">
                   <span className="grid size-8 place-items-center rounded-full bg-ink text-sm font-bold text-white">{i + 1}</span>

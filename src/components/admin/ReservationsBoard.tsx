@@ -107,7 +107,7 @@ export function ReservationsBoard({ preview = false }: { preview?: boolean }) {
       ) : shown.length ? (
         <ul className="space-y-3">
           {shown.map((r) => (
-            <li key={r.id} className="grid gap-3 rounded-xl border border-line bg-surface p-4 md:grid-cols-[9rem_1fr_auto] md:items-center">
+            <li key={r.id} className="grid grid-cols-1 gap-3 rounded-xl border border-line bg-surface p-4 md:grid-cols-[9rem_1fr_auto] md:items-center">
               <div>
                 <p className="font-bold">
                   {r.date === today ? 'დღეს' : longDate(r.date)}

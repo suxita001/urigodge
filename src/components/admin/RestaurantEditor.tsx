@@ -131,7 +131,7 @@ export function RestaurantEditor({ id, initial, isNew }: { id: string; initial: 
 
       <div className="mt-5 space-y-5">
         <Card id="basics" title="ძირითადი ინფორმაცია">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Field label="სახელი (ქართულად)">
               <input
                 className="field"
@@ -227,7 +227,7 @@ export function RestaurantEditor({ id, initial, isNew }: { id: string; initial: 
         </Card>
 
         <Card id="contact" title="მისამართი და კონტაქტი">
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <Field label="მისამართი" className="md:col-span-2">
               <input className="field" value={draft.address.ka} maxLength={160} onChange={(e) => set({ address: { ...draft.address, ka: e.target.value } })} placeholder="ქუჩა, ნომერი" />
             </Field>
@@ -296,7 +296,7 @@ export function RestaurantEditor({ id, initial, isNew }: { id: string; initial: 
         </Card>
 
         <Card id="photos" title="ფოტოები" text="მთავარი ფოტო ჩანს ბარათზე და გვერდის თავში. JPG ან PNG, 5 მბ-მდე.">
-          <div className="grid gap-6 md:grid-cols-[15rem_1fr]">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-[15rem_1fr]">
             <div>
               <span className="label">მთავარი ფოტო</span>
               <ImageField value={draft.coverImage} onChange={(coverImage) => set({ coverImage })} restaurantId={rid} kind="cover" label="მთავარი ფოტო" />
@@ -350,7 +350,7 @@ export function RestaurantEditor({ id, initial, isNew }: { id: string; initial: 
                   </div>
                   <ul className="mt-3 space-y-3">
                     {s.items.map((it, ii) => (
-                      <li key={it.id} className="grid gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-[auto_1fr_8rem]">
+                      <li key={it.id} className="grid grid-cols-1 gap-3 rounded-xl border border-line bg-surface p-3 sm:grid-cols-[auto_1fr_8rem]">
                         <ImageField size="sm" value={it.image} onChange={(image) => setItem(si, ii, { image: image || undefined })} restaurantId={rid} kind="menu" label={it.name.ka || 'კერძის ფოტო'} />
                         <div className="min-w-0 space-y-2">
                           <input className="field h-10" value={it.name.ka} placeholder="კერძის სახელი" onChange={(e) => setItem(si, ii, { name: { ...it.name, ka: e.target.value } })} aria-label="კერძის სახელი" />
@@ -409,9 +409,9 @@ export function RestaurantEditor({ id, initial, isNew }: { id: string; initial: 
           {draft.offers.length ? (
             <ul className="space-y-4">
               {draft.offers.map((o, oi) => (
-                <li key={o.id} className="grid gap-4 rounded-xl border border-line bg-bg p-4 md:grid-cols-[13rem_1fr]">
+                <li key={o.id} className="grid grid-cols-1 gap-4 rounded-xl border border-line bg-bg p-4 md:grid-cols-[13rem_1fr]">
                   <ImageField value={o.image} onChange={(image) => setOffer(oi, { image: image || undefined })} restaurantId={rid} kind="offer" label="შეთავაზების ფოტო" />
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <Field label="სათაური" className="sm:col-span-2">
                       <input className="field" value={o.title.ka} maxLength={80} placeholder="მაგ. −20% ყველა პიცაზე" onChange={(e) => setOffer(oi, { title: { ...o.title, ka: e.target.value } })} />
                     </Field>
@@ -448,7 +448,7 @@ export function RestaurantEditor({ id, initial, isNew }: { id: string; initial: 
             <Toggle label="ონლაინ ჯავშანი ჩართულია" checked={draft.bookingEnabled} disabled={!isAdmin} onChange={(bookingEnabled) => set({ bookingEnabled })} />
             {!isAdmin ? <p className="-mt-2 text-xs text-muted">ონლაინ ჯავშნის ჩასართავად მოგვწერე.</p> : null}
             <Toggle label="ჯავშნის მყისიერი დადასტურება" checked={draft.prefs.autoConfirm} onChange={(autoConfirm) => set({ prefs: { ...draft.prefs, autoConfirm } })} />
-            <div className="grid max-w-2xl gap-3 sm:grid-cols-4">
+            <div className="grid grid-cols-1 max-w-2xl gap-3 sm:grid-cols-4">
               {(
                 [
                   ['slotMinutes', 'ინტერვალი (წთ)', 15, 120],

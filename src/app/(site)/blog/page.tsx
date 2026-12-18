@@ -17,7 +17,7 @@ export default function BlogPage() {
     <>
       <PageIntro title="ბლოგი" text="რჩევები, გზამკვლევები და სიახლეები თბილისის რესტორნების შესახებ." />
       <div className="container-x">
-        <Link href={`/blog/${first.slug}`} className="group grid items-center gap-6 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface md:grid-cols-[1.2fr_1fr]">
+        <Link href={`/blog/${first.slug}`} className="group grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[var(--radius-card)] border border-line bg-surface md:grid-cols-[1.2fr_1fr]">
           <Photo src={first.cover} alt={first.coverAlt} ratio={16 / 10} widths={[640, 960]} sizes="(min-width: 768px) 55vw, 100vw" priority className="aspect-[16/10] w-full" />
           <div className="p-6 pt-0 md:p-8 md:pl-2">
             <p className="text-sm text-muted">
@@ -27,7 +27,7 @@ export default function BlogPage() {
             <p className="mt-3 text-muted">{first.excerpt}</p>
           </div>
         </Link>
-        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+        <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {rest.map((p) => (
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group block">
